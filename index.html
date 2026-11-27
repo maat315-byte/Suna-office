@@ -308,7 +308,10 @@
     </div>
 
     <div class="map-wrap motion-on" id="map-wrap">
-      <img src="office-map.png" alt="나의 비서실 오피스 맵" />
+      <picture>
+        <source srcset="office-map.webp" type="image/webp" />
+        <img src="office-map.png" width="1329" height="1183" alt="나의 비서실 오피스 맵" decoding="async" />
+      </picture>
       <button class="pin pin-cmd" data-room="cmd">🎯 지휘실</button>
       <button class="pin pin-meet" data-room="meet">🏛️ 대회의실</button>
       <button class="pin pin-work" data-room="work">💻 작업실</button>
