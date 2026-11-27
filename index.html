@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="선아님 비서실" />
+<meta name="theme-color" content="#F8F1E7" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<link rel="icon" type="image/png" href="apple-touch-icon.png" />
+<title>선아님 비서실</title>
+<style>
+  :root {
+    --bg: #F8F1E7;
+    --card: #FFFDF9;
+    --card-soft: #F3E9DB;
+    --border: #E8D9C5;
+    --text: #3A2616;
+    --muted: #8C735B;
+    --accent: #8B4E20;
+    --accent-soft: #F2DFC8;
+    --green: #1F9D55;
+    --green-bg: #E5F6EC;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+    background: #EFE7DC;
+    color: var(--text);
+    display: flex;
+    justify-content: center;
+    padding: 14px 10px 40px;
+  }
+  .app {
+    width: 100%;
+    max-width: 440px;
+    background: var(--bg);
+    border-radius: 28px;
+    border: 1px solid var(--border);
+    box-shadow: 0 18px 45px rgba(72, 42, 16, 0.12);
+    padding: 18px 16px 22px;
+  }
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #FFF7E8, #F4DFBE);
+    border: 1px solid var(--border);
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+  }
+  .brand h1 { font-size: 17px; font-weight: 800; letter-spacing: -0.3px; }
+  .brand .sub { font-size: 12px; color: var(--muted); margin-top: 2px; display: flex; align-items: center; gap: 5px; }
+  .dot-green { width: 7px; height: 7px; border-radius: 50%; background: var(--green); display: inline-block; }
+  .live-pill {
+    background: var(--green-bg);
+    color: #167A41;
+    border: 1px solid #BCE5CB;
+    border-radius: 999px;
+    padding: 6px 11px;
+    font-size: 11.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .tab {
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 9px 6px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+  }
+  .tab.active {
+    background: var(--accent);
+    color: #FFFDF9;
+    box-shadow: 0 6px 14px rgba(139, 78, 32, 0.25);
+  }
+  .banner {
+    background: linear-gradient(135deg, #FFFDF9 0%, #F7EBDC 100%);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 15px 16px;
+    margin-bottom: 12px;
+  }
+  .banner-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    background: #F4E2CC;
+    padding: 3px 9px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .banner h2 { font-size: 17px; font-weight: 800; letter-spacing: -0.3px; margin-bottom: 4px; }
+  .banner p { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+  .chip {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 11px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--text);
+    cursor: pointer;
+    user-select: none;
+  }
+  .chip.on { background: #FFF3D8; border-color: #E3BA74; color: #7B4A12; }
+  .map-wrap {
+    position: relative;
+    border-radius: 22px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: #F4E6D3;
+    box-shadow: 0 10px 26px rgba(72, 42, 16, 0.1);
+  }
+  .map-wrap img { width: 100%; display: block; }
+  .pin {
+    position: absolute;
+    background: rgba(255, 253, 249, 0.95);
+    border: 1.5px solid #D9C1A3;
+    border-radius: 999px;
+    padding: 6px 11px;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--text);
+    box-shadow: 0 5px 14px rgba(45, 25, 10, 0.2);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .pin:active { transform: scale(0.95); }
+  .motion-on .pin { animation: float 3.2s ease-in-out infinite; }
+  .motion-on .pin:nth-child(3) { animation-delay: 0.6s; }
+  .motion-on .pin:nth-child(4) { animation-delay: 1.2s; }
+  .motion-on .pin:nth-child(5) { animation-delay: 1.8s; }
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-4px); }
+  }
+  .pin-cmd { top: 38%; left: 42%; }
+  .pin-meet { top: 44%; left: 8%; }
+  .pin-work { top: 53%; right: 7%; }
+  .pin-lounge { bottom: 10%; left: 36%; }
+
+  .panel {
+    display: none;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 16px;
+  }
+  .panel.active { display: block; }
+  .panel h3 { font-size: 15px; font-weight: 800; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+  .list-item {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 11px 12px;
+    margin-bottom: 8px;
+  }
+  .list-item:last-child { margin-bottom: 0; }
+  .list-title { font-size: 13px; font-weight: 800; margin-bottom: 3px; }
+  .list-desc { font-size: 12px; color: var(--muted); line-height: 1.45; }
+  .badge {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    margin-left: 6px;
+  }
+  .room-view {
+    display: none;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 16px;
+    animation: fadeIn 0.2s ease;
+  }
+  .room-view.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--card-soft);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text);
+    cursor: pointer;
+    margin-bottom: 12px;
+  }
+  .room-hero {
+    background: linear-gradient(135deg, #FFF7E8, #F4E2CC);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .room-hero h3 { font-size: 16px; font-weight: 800; margin-bottom: 4px; }
+  .room-hero p { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+  .check-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    cursor: pointer;
+  }
+  .check-row input { margin-top: 3px; accent-color: var(--accent); }
+  .check-row.done .list-title { text-decoration: line-through; color: var(--muted); }
+  textarea {
+    width: 100%;
+    min-height: 150px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    padding: 12px;
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--text);
+  }
+  .foot {
+    text-align: center;
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.5;
+    margin-top: 14px;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="header">
+    <div class="brand">
+      <div class="avatar">👑</div>
+      <div>
+        <h1>선아님 비서실</h1>
+        <div class="sub"><span class="dot-green"></span> 나만의 비서실</div>
+      </div>
+    </div>
+    <div class="live-pill"><span class="dot-green"></span> 실시간 연결</div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="map">🗺️ 오피스 맵</button>
+    <button class="tab" data-tab="meeting">💬 회의실</button>
+    <button class="tab" data-tab="work">📋 작업실</button>
+    <button class="tab" data-tab="staff">📊 비서현황</button>
+    <button class="tab" data-tab="limit">⚡ AI한도</button>
+    <button class="tab" data-tab="memo">📝 메모</button>
+  </div>
+
+  <!-- 1. 오피스 맵 -->
+  <div id="panel-map" class="panel active" style="background:transparent;border:none;padding:0;">
+    <div class="banner">
+      <div class="banner-tag">👑 나의 비서실 본부</div>
+      <h2>비서 4명이 대기 중이에요</h2>
+      <p>방 버튼을 누르면 실제로 방 안으로 들어가요!</p>
+    </div>
+
+    <div class="chips">
+      <div class="chip">🗺️ 기본</div>
+      <div class="chip on">🧸 클레이</div>
+      <div class="chip on" id="toggle-motion">✨ 움직임 ON</div>
+      <div class="chip"><span class="dot-green"></span> 4개 방 가동</div>
+      <div class="chip">👥 ON 5명</div>
+    </div>
+
+    <div class="map-wrap motion-on" id="map-wrap">
+      <img src="office-map.png" alt="나의 비서실 오피스 맵" />
+      <button class="pin pin-cmd" data-room="cmd">🎯 지휘실</button>
+      <button class="pin pin-meet" data-room="meet">🏛️ 대회의실</button>
+      <button class="pin pin-work" data-room="work">💻 작업실</button>
+      <button class="pin pin-lounge" data-room="lounge">☕ 라운지</button>
+    </div>
+  </div>
+
+  <!-- 방 안 화면 (실제 입장) -->
+  <div id="room-view" class="room-view">
+    <button class="back-btn" id="back-to-map">← 오피스 맵으로 돌아가기</button>
+    <div class="room-hero">
+      <h3 id="rv-title"></h3>
+      <p id="rv-sub"></p>
+    </div>
+    <div id="rv-body"></div>
+  </div>
+
+  <!-- 2. 회의실 -->
+  <div id="panel-meeting" class="panel">
+    <h3>🏛️ 대회의실 · 주요 안건</h3>
+    <div class="list-item">
+      <div class="list-title">📅 이번 주 일정 한눈에 보기 <span class="badge">진행 중</span></div>
+      <div class="list-desc">약속·마감이 있는 요일만 알려 주시면 캘린더에 정리해 드려요.</div>
+    </div>
+    <div class="list-item">
+      <div class="list-title">🎯 이번 달 목표 하나 고르기 <span class="badge">결정 필요</span></div>
+      <div class="list-desc">운동 · 공부 · 재테크 중 먼저 시작할 것 하나만 골라 주세요.</div>
+    </div>
+    <div class="list-item">
+      <div class="list-title">🎨 주말 문화생활 후보 4곳</div>
+      <div class="list-desc">전시·공연 후보를 정리해 두었어요. 끌리는 곳을 알려 주시면 예약까지 도와드려요.</div>
+    </div>
+  </div>
+
+  <!-- 3. 작업실 -->
+  <div id="panel-work" class="panel">
+    <h3>📋 작업실 · 진행 중인 업무</h3>
+    <div class="list-item">
+      <div class="list-title">📍 가고 싶은 곳 리스트 정리 <span class="badge">진행 중</span></div>
+      <div class="list-desc">맛집·카페·전시 후보를 구역별로 묶어 지도에 저장하고 있어요.</div>
+    </div>
+    <div class="list-item">
+      <div class="list-title">🧹 미사용 계정 정리 <span class="badge">3건 진행 중</span></div>
+      <div class="list-desc">쓰지 않는 사이트 계정을 찾아 탈퇴를 요청하고 회신을 기다리고 있어요.</div>
+    </div>
+    <div class="list-item">
+      <div class="list-title">📬 받은 편지함 실시간 워치 <span class="badge">가동 중</span></div>
+      <div class="list-desc">중요한 메일이 오면 바로 알려 드리고, 필요하면 세 줄로 요약해 드려요.</div>
+    </div>
+  </div>
+
+  <!-- 4. 비서현황 -->
+  <div id="panel-staff" class="panel">
+    <h3>📊 비서현황 · 5명 근무 중</h3>
+    <div class="list-item">
+      <div class="list-title">🥒 피클 (총괄 비서) <span class="badge">지휘실</span></div>
+      <div class="list-desc">일정 조율, 메일 확인, 알림 예약 및 전체 업무 총괄</div>
+    </div>
+    <div class="list-item">
+      <div class="list-title">🦊 여우 (메일·일정 담당) <span class="badge">작업실</span></div>
+      <div class="list-desc">받은 메일 정리, 답장 초안 작성, 놓친 일정 알림</div>
+    </div>
+    <div class="list-item">
+      <div class="list-title">🐑 양 (자료 조사 담당) <span class="badge">작업실</span></div>
+      <div class="list-desc">생활 정보와 지원 제도를 찾아 비교해 드리기</div>
+    </div>
+    <div class="list-item">
+      <div class="list-title">🐧 펭귄 (지도·쇼핑 실행) <span class="badge">작업실</span></div>
+      <div class="list-desc">장소 저장, 장보기·쇼핑몰 로그인 연동</div>
+    </div>
+    <div class="list-item">
+      <div class="list-title">🐰 토끼 (휴식 &amp; 영어 파트너) <span class="badge">라운지</span></div>
+      <div class="list-desc">따뜻한 차 한 잔과 함께 영어 스피킹 연습 대기 중</div>
+    </div>
+  </div>
+
+  <!-- 5. AI한도 -->
+  <div id="panel-limit" class="panel">
+    <h3>⚡ AI한도 &amp; 연결 상태</h3>
+    <div class="list-item">
+      <div class="list-title">현재 플랜 · Free plan</div>
+      <div class="list-desc">아침 브리핑과 예약 알림이 정상 등록되어 있어요.</div>
+    </div>
+    <div class="list-item">
+      <div class="list-title">연결된 계정</div>
+      <div class="list-desc">메일 · 연락처 · 지도 로그인이 연결되어 있어요.</div>
+    </div>
+  </div>
+
+  <!-- 6. 메모 -->
+  <div id="panel-memo" class="panel">
+    <h3>📝 메모장</h3>
+    <textarea id="memo-box" placeholder="여기에 메모를 적어 두면 이 브라우저에 자동 저장돼요."></textarea>
+  </div>
+
+  <div class="foot">체크 표시와 메모는 이 브라우저에만 저장돼요.</div>
+</div>
+
+<script>
+  const tabs = document.querySelectorAll('.tab');
+  const panels = {
+    map: document.getElementById('panel-map'),
+    meeting: document.getElementById('panel-meeting'),
+    work: document.getElementById('panel-work'),
+    staff: document.getElementById('panel-staff'),
+    limit: document.getElementById('panel-limit'),
+    memo: document.getElementById('panel-memo'),
+  };
+  const roomView = document.getElementById('room-view');
+
+  function showTab(name) {
+    roomView.classList.remove('active');
+    tabs.forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+    Object.entries(panels).forEach(([k, p]) => p.classList.toggle('active', k === name));
+  }
+
+  tabs.forEach(btn => btn.addEventListener('click', () => showTab(btn.dataset.tab)));
+
+  const roomData = {
+    cmd: {
+      title: '🎯 지휘실 · 총괄 피클',
+      sub: '피클이 창가 책상에서 나의 하루와 할 일을 지키고 있어요.',
+      items: [
+        { id: 'c1', title: '📅 오늘의 주요 일정 확인', desc: '아침 브리핑에서 오늘 약속과 마감을 먼저 알려 드려요.' },
+        { id: 'c2', title: '📬 이메일·알림 브리핑', desc: '중요한 메일만 골라 세 줄로 요약해 드려요.' },
+        { id: 'c3', title: '🗂️ 이번 주 마감 정리', desc: '요일별로 마감이 있는 일만 모아 보여 드려요.' }
+      ]
+    },
+    meet: {
+      title: '🏛️ 대회의실 · 결정이 필요한 안건',
+      sub: '선택해 주시면 바로 실행할 안건들이 테이블 위에 놓여 있어요.',
+      items: [
+        { id: 'm1', title: '🎨 주말 문화생활 후보 4곳', desc: '끌리는 곳을 골라 주시면 예약까지 도와드려요.' },
+        { id: 'm2', title: '🛒 장보기·쇼핑 사이트 로그인 연결', desc: '쓰시는 사이트를 알려 주시면 로그인을 준비해 둘게요.' },
+        { id: 'm3', title: '✈️ 다음 여행 후보 정리', desc: '가고 싶은 도시와 시기만 알려 주세요. 일정표를 만들어 드려요.' }
+      ]
+    },
+    work: {
+      title: '💻 작업실 · 여우·양·펭귄 근무 중',
+      sub: '세 비서가 모니터 앞에서 일을 동시에 처리하고 있어요.',
+      items: [
+        { id: 'w1', title: '📍 가고 싶은 곳 리스트 정리', desc: '맛집·카페·전시 후보를 구역별로 묶어 저장 중이에요.' },
+        { id: 'w2', title: '🧹 미사용 계정 정리 3건', desc: '탈퇴 요청을 보내고 회신을 추적하고 있어요.' },
+        { id: 'w3', title: '📬 중요 메일 2건 확인 대기', desc: '필요하시면 열어서 핵심만 요약해 드릴게요.' }
+      ]
+    },
+    lounge: {
+      title: '☕ 라운지 · 토끼의 휴식 & 영어 코너',
+      sub: '따뜻한 차를 마시며 쉬는 공간이에요. 영어 스피킹 연습도 여기서!',
+      items: [
+        { id: 'l1', title: '🗣️ 영어 3줄 자기소개 복습', desc: '이름 · 하는 일 · 좋아하는 것 순서로 말해 보기' },
+        { id: 'l2', title: '📞 원하실 때 언제든 영어 스피킹 연습', desc: '준비되면 말씀해 주세요. 바로 연습을 시작할게요.' }
+      ]
+    }
+  };
+
+  const savedChecks = JSON.parse(localStorage.getItem('suna_office_checks') || '{}');
+
+  document.querySelectorAll('.pin').forEach(pin => {
+    pin.addEventListener('click', () => {
+      const r = roomData[pin.dataset.room];
+      panels.map.classList.remove('active');
+      roomView.classList.add('active');
+      document.getElementById('rv-title').textContent = r.title;
+      document.getElementById('rv-sub').textContent = r.sub;
+      const body = document.getElementById('rv-body');
+      body.innerHTML = '';
+      r.items.forEach(item => {
+        const row = document.createElement('label');
+        row.className = 'check-row' + (savedChecks[item.id] ? ' done' : '');
+        row.innerHTML = `<input type="checkbox" ${savedChecks[item.id] ? 'checked' : ''} /><div><div class="list-title">${item.title}</div><div class="list-desc">${item.desc}</div></div>`;
+        const cb = row.querySelector('input');
+        cb.addEventListener('change', () => {
+          savedChecks[item.id] = cb.checked;
+          localStorage.setItem('suna_office_checks', JSON.stringify(savedChecks));
+          row.classList.toggle('done', cb.checked);
+        });
+        body.appendChild(row);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  document.getElementById('back-to-map').addEventListener('click', () => showTab('map'));
+
+  const motionBtn = document.getElementById('toggle-motion');
+  const mapWrap = document.getElementById('map-wrap');
+  motionBtn.addEventListener('click', () => {
+    const on = mapWrap.classList.toggle('motion-on');
+    motionBtn.classList.toggle('on', on);
+    motionBtn.textContent = on ? '✨ 움직임 ON' : '⏸️ 움직임 OFF';
+  });
+
+  const memoBox = document.getElementById('memo-box');
+  memoBox.value = localStorage.getItem('suna_office_memo') || '';
+  memoBox.addEventListener('input', () => {
+    localStorage.setItem('suna_office_memo', memoBox.value);
+  });
+</script>
+</body>
+</html>
