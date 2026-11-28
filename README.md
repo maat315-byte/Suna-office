@@ -6,6 +6,10 @@ A cute 3D clay-style personal assistant office dashboard.
 - `office-map.webp` / `office-map.png` — the office map artwork
 - `apple-touch-icon.png` — home-screen icon (iOS: Share → Add to Home Screen)
 
+The `🎯 지휘실` room also shows a `🎯 이번 주 원포인트` card at the top, with that week's 1~2 focus items.
+It lives between the `<!-- WEEKLY_ONEPOINT_START -->` and `<!-- WEEKLY_ONEPOINT_END -->` comments in
+`index.html`, so a weekly update replaces only that block.
+
 Each room shows a `노션에서 이 부서 열기 ↗` button that opens that room's Notion page in a new tab,
 plus that room's `2027 Q1` goals as a checklist, an inline `+ 할 일 추가` field for items you add
 yourself (each with a `×` to delete it), and a memo pad. The Notion pages open only for their owner's logged-in account.

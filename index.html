@@ -256,6 +256,45 @@
     text-align: center; margin: 7px 0 16px; line-height: 1.4;
   }
 
+  /* 🎯 이번 주 원포인트 (지휘실 전용) */
+  .onepoint {
+    background: linear-gradient(135deg, #FFFDF9 0%, #FBEEDC 100%);
+    border: 1.5px solid #E3BA74;
+    border-radius: 18px;
+    padding: 13px 14px 12px;
+    margin: 0 0 15px;
+    box-shadow: 0 8px 20px rgba(139, 78, 32, 0.12);
+  }
+  .onepoint[hidden] { display: none; }
+  .onepoint-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-bottom: 9px;
+  }
+  .onepoint-title {
+    font-size: 13.5px; font-weight: 800; letter-spacing: -0.3px;
+    color: #7B4A12; min-width: 0;
+  }
+  .onepoint-tag {
+    flex: 0 0 auto;
+    font-size: 10.5px; font-weight: 800; color: #7B4A12;
+    background: #FFF3D8; border: 1px solid #E3BA74;
+    border-radius: 999px; padding: 2px 8px;
+  }
+  .onepoint-list { list-style: none; display: grid; gap: 7px; }
+  .onepoint-list li {
+    display: flex; align-items: flex-start; gap: 8px;
+    font-size: 12.5px; font-weight: 700; line-height: 1.45;
+    color: var(--text);
+  }
+  .onepoint-num {
+    flex: 0 0 auto;
+    width: 18px; height: 18px; margin-top: 1px;
+    border-radius: 50%;
+    background: var(--accent); color: #FFFDF9;
+    font-size: 11px; font-weight: 800; line-height: 18px; text-align: center;
+  }
+  .onepoint-note { font-weight: 500; color: var(--muted); }
+
   .sec-title {
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
     font-size: 13px; font-weight: 800;
@@ -425,6 +464,19 @@
     </div>
     <a class="notion-btn" id="rv-notion" href="#" target="_blank" rel="noopener noreferrer">노션에서 이 부서 열기 <span class="arrow">↗</span></a>
     <div class="notion-note">선아님 노션에 로그인된 기기에서만 열려요.</div>
+
+    <!-- WEEKLY_ONEPOINT_START : 주간 원포인트 카드 (지휘실 전용) -- 매주 일요일 20:00 갱신 때 이 블록만 교체하세요. 공개 페이지이므로 항목은 일반적인 표현만 씁니다. -->
+    <div class="onepoint" id="weekly-onepoint">
+      <div class="onepoint-head">
+        <span class="onepoint-title">🎯 이번 주 원포인트 (11/30 주간)</span>
+        <span class="onepoint-tag">1~2개만</span>
+      </div>
+      <ol class="onepoint-list">
+        <li><span class="onepoint-num">1</span><span>월요일(11/30) 필수 제출·상담 처리 <span class="onepoint-note">(세부 내용은 노션 재무지원팀)</span></span></li>
+        <li><span class="onepoint-num">2</span><span>2027 Q1 루틴 1개 시동 걸기 <span class="onepoint-note">(필라테스·독서모임·콘텐츠 중 택1)</span></span></li>
+      </ol>
+    </div>
+    <!-- WEEKLY_ONEPOINT_END -->
 
     <div class="sec-title"><span>✅ 2027 Q1 목표</span><span class="count" id="rv-count">0 / 0</span></div>
     <div id="rv-checklist"></div>
@@ -628,6 +680,10 @@
     document.getElementById('rv-title').textContent = room.title;
     document.getElementById('rv-sub').textContent = room.sub;
     document.getElementById('rv-notion').href = room.url;
+
+    // 주간 원포인트 카드는 지휘실에서만 보여 줍니다.
+    const onepoint = document.getElementById('weekly-onepoint');
+    if (onepoint) onepoint.hidden = roomId !== 'cmd';
 
     renderChecklist();
 
