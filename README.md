@@ -7,7 +7,8 @@ A cute 3D clay-style personal assistant office dashboard.
 - `apple-touch-icon.png` — home-screen icon (iOS: Share → Add to Home Screen)
 
 Each room shows a `노션에서 이 부서 열기 ↗` button that opens that room's Notion page in a new tab,
-plus a quick checklist and a memo pad. The Notion pages open only for their owner's logged-in account.
+plus that room's `2027 Q1` goals as a checklist, an inline `+ 할 일 추가` field for items you add
+yourself (each with a `×` to delete it), and a memo pad. The Notion pages open only for their owner's logged-in account.
 
-Check marks, the memo pad, and the motion toggle are saved only in the visitor's own browser
-(`localStorage`). No accounts, no analytics, no personal data in this repository.
+Check marks, the to-dos you add, the memo pad, and the motion toggle are saved only in the visitor's own browser
+(`localStorage`, keys `suna_office_v5_*`). Nothing is sent anywhere, and the repository holds no accounts, no analytics, no personal data.
