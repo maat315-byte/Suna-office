@@ -267,19 +267,67 @@
     border-radius: 999px; padding: 2px 9px;
   }
   .check-row {
-    display: flex; align-items: flex-start; gap: 9px;
+    display: flex; align-items: flex-start; gap: 6px;
     background: var(--bg);
     border: 1px solid var(--border);
     border-radius: 14px;
     padding: 11px 12px;
     margin-bottom: 8px;
+  }
+  .check-main {
+    display: flex; align-items: flex-start; gap: 9px;
+    flex: 1 1 auto; min-width: 0;
     cursor: pointer;
   }
-  .check-row input {
+  .check-main input {
     width: 18px; height: 18px; flex: 0 0 auto;
     margin-top: 1px;
     accent-color: var(--room-accent, #8B4E20);
   }
+  .check-text { min-width: 0; }
+  .del-btn {
+    flex: 0 0 auto;
+    width: 26px; height: 26px;
+    margin: -2px -4px -2px 0;
+    border: 1px solid transparent;
+    border-radius: 50%;
+    background: transparent;
+    color: #B7A18B;
+    font-family: inherit;
+    font-size: 15px; line-height: 1;
+    display: grid; place-items: center;
+    cursor: pointer;
+  }
+  .del-btn:active { background: var(--card-soft); color: var(--accent); }
+
+  .add-row {
+    display: flex; align-items: center; gap: 7px;
+    margin-top: 9px;
+  }
+  .add-input {
+    flex: 1 1 auto; min-width: 0;
+    border: 1px dashed #D9C1A3;
+    background: var(--card);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: 12.5px;
+    color: var(--text);
+  }
+  .add-input::placeholder { color: #A98F76; }
+  .add-input:focus { outline: none; border-style: solid; border-color: var(--room-accent, #8B4E20); }
+  .add-btn {
+    flex: 0 0 auto;
+    border: 1px solid var(--border);
+    background: var(--card-soft);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 12px; font-weight: 800;
+    padding: 10px 13px;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+  .add-btn:active { transform: scale(0.96); }
   .list-title { font-size: 13px; font-weight: 800; margin-bottom: 3px; }
   .list-desc { font-size: 11.5px; color: var(--muted); line-height: 1.45; }
   .check-row.done { background: #F6F1E9; }
@@ -378,8 +426,12 @@
     <a class="notion-btn" id="rv-notion" href="#" target="_blank" rel="noopener noreferrer">노션에서 이 부서 열기 <span class="arrow">↗</span></a>
     <div class="notion-note">선아님 노션에 로그인된 기기에서만 열려요.</div>
 
-    <div class="sec-title"><span>✅ 이 방 체크리스트</span><span class="count" id="rv-count">0 / 0</span></div>
+    <div class="sec-title"><span>✅ 2027 Q1 목표</span><span class="count" id="rv-count">0 / 0</span></div>
     <div id="rv-checklist"></div>
+    <form class="add-row" id="rv-add" autocomplete="off">
+      <input class="add-input" id="rv-add-input" type="text" placeholder="+ 할 일 추가" maxlength="60" aria-label="할 일 추가" enterkeyhint="done" />
+      <button class="add-btn" type="submit">추가</button>
+    </form>
 
     <div class="memo-wrap">
       <div class="sec-title"><span>📝 이 방 메모</span></div>
@@ -388,7 +440,7 @@
     </div>
   </section>
 
-  <div class="foot">체크 표시와 메모는 이 브라우저(아이폰)에만 저장돼요. 비서실 웹페이지에는 개인정보가 담기지 않아요.</div>
+  <div class="foot">체크 표시와 메모, 직접 추가한 할 일은 이 브라우저(아이폰)에만 저장돼요. 비서실 웹페이지에는 개인정보가 담기지 않아요.</div>
 </div>
 
 <script>
@@ -401,9 +453,9 @@
       accent: '#8B4E20',
       soft: '#F4E2CC',
       items: [
-        { id: 'cmd1', title: '오늘의 원포인트 1개 고르기', desc: '브리핑에서 짚어 준 한 가지만 오늘 안에 끝내기' },
-        { id: 'cmd2', title: '이번 주 일정·마감 확인', desc: '약속과 마감이 있는 날만 빠르게 훑어보기' },
-        { id: 'cmd3', title: '이번 달 방향 한 줄 적기', desc: '이번 달에 가장 힘을 실을 것 하나를 메모에 남기기' }
+        { id: 'cmd1', title: '2027 Q1 핵심 방향 유지', desc: '5개 영역 밸런스 잃지 않기' },
+        { id: 'cmd2', title: '매주 원포인트 1~2개 집중', desc: '노션 지휘실에서 이번 주 할 것 고르기' },
+        { id: 'cmd3', title: '매월 1일 비전 써클 점검', desc: '큰 그림 다시 떠올리기' }
       ]
     },
     project: {
@@ -414,9 +466,9 @@
       accent: '#2F6E8F',
       soft: '#DCEAF2',
       items: [
-        { id: 'prj1', title: '진행 중 프로젝트 목록 확인', desc: '지금 돌아가는 일이 몇 개인지 한눈에 보기' },
-        { id: 'prj2', title: '이번 주 마감 항목 체크', desc: '요일별 마감 중 이번 주에 걸린 것만 확인' },
-        { id: 'prj3', title: '다음 액션 1개 정하기', desc: '오늘 바로 움직일 수 있는 한 걸음 정하기' }
+        { id: 'prj1', title: '한국어 교육 커리큘럼·파트너 정리', desc: '핵심 파이프라인 구조 잡기' },
+        { id: 'prj2', title: 'AI 업무 자동화 루틴 구축', desc: '반복 작업 덜어내기' },
+        { id: 'prj3', title: '신규 프로젝트 1건 실험', desc: '작게 테스트하고 기록 남기기' }
       ]
     },
     marketing: {
@@ -427,9 +479,9 @@
       accent: '#B5487A',
       soft: '#F6DCE8',
       items: [
-        { id: 'mkt1', title: '이번 주 콘텐츠 계획 확인', desc: '올릴 글·영상 개수와 주제 정해 두기' },
-        { id: 'mkt2', title: '업로드·예약 발행 체크', desc: '예약해 둔 발행이 빠지지 않았는지 확인' },
-        { id: 'mkt3', title: '반응 좋았던 글 1개 기록', desc: '잘 된 콘텐츠의 이유를 한 줄로 남겨 두기' }
+        { id: 'mkt1', title: '인스타·유튜브 업로드 루틴 고정', desc: '주간 발행 리듬 만들기' },
+        { id: 'mkt2', title: '1만 팔로워 향해 첫 1분기 스텝', desc: '타깃 반응 보는 콘텐츠 쌓기' },
+        { id: 'mkt3', title: '대표 콘텐츠 포맷 정착', desc: '꾸준히 굴러가는 포맷 1개 완성' }
       ]
     },
     finance: {
@@ -440,9 +492,9 @@
       accent: '#3F7A4E',
       soft: '#DCEEDF',
       items: [
-        { id: 'fin1', title: '제출 서류·마감일 확인', desc: '이번 주에 내야 할 서류와 날짜 확인' },
-        { id: 'fin2', title: '이번 달 고정비 점검', desc: '빠져나가는 돈 중 줄일 수 있는 것 찾기' },
-        { id: 'fin3', title: '진행 중인 신청·환급 상황 체크', desc: '결과를 기다리는 건이 어디까지 왔는지 확인' }
+        { id: 'fin1', title: '1분기 월 매출 300만 원 달성', desc: '수익 기반 탄탄히 다지기' },
+        { id: 'fin2', title: '고정비 슬림화 점검', desc: '불필요한 지출 정리하기' },
+        { id: 'fin3', title: '지원·환급·정리 일정 챙기기', desc: '세부 서류는 노션 재무지원팀에서 확인' }
       ]
     },
     lounge: {
@@ -453,29 +505,116 @@
       accent: '#7A5B9E',
       soft: '#E7DFF3',
       items: [
-        { id: 'lng1', title: '이번 주 독서 1권', desc: '읽는 중인 책 마무리하고 한 줄 감상 남기기' },
-        { id: 'lng2', title: '영어 스피킹 5분', desc: '오늘 있었던 일 세 문장으로 말해 보기' },
-        { id: 'lng3', title: '이번 달 전시·여행 후보 1개', desc: '가 보고 싶은 곳 하나 골라 두기' }
+        { id: 'lng1', title: '필라테스 자격증 과정 등록·시작', desc: '기초체력·운동 루틴 함께 잡기' },
+        { id: 'lng2', title: '1·2·3월 매월 독서모임 참여·열기', desc: '월 2권 독서와 함께 이어가기' },
+        { id: 'lng3', title: '아침 영어 + 제주·강원 여행 계획', desc: '일상 성장과 쉼표 챙기기' }
       ]
     }
   };
 
-  const CHECK_KEY = 'suna_office_v4_checks';
-  const MEMO_PREFIX = 'suna_office_v4_memo_';
+  const CHECK_KEY = 'suna_office_v5_checks';
+  const CUSTOM_KEY = 'suna_office_v5_custom';
+  const MEMO_PREFIX = 'suna_office_v5_memo_';
 
   const tabs = Array.from(document.querySelectorAll('.tab'));
   const viewMap = document.getElementById('view-map');
   const viewRoom = document.getElementById('view-room');
   const backBtn = document.getElementById('back-to-map');
 
-  let savedChecks = {};
-  try { savedChecks = JSON.parse(localStorage.getItem(CHECK_KEY) || '{}') || {}; } catch (e) { savedChecks = {}; }
-
-  function saveChecks() {
-    try { localStorage.setItem(CHECK_KEY, JSON.stringify(savedChecks)); } catch (e) {}
+  function readStore(key) {
+    try {
+      const v = JSON.parse(localStorage.getItem(key) || '{}');
+      return v && typeof v === 'object' && !Array.isArray(v) ? v : {};
+    } catch (e) { return {}; }
+  }
+  function writeStore(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
   }
 
+  let savedChecks = readStore(CHECK_KEY);
+  let savedCustom = readStore(CUSTOM_KEY);
+
   let currentRoom = null;
+
+  function customItems(roomId) {
+    const list = savedCustom[roomId];
+    return Array.isArray(list) ? list.filter(c => c && c.id && c.title) : [];
+  }
+
+  function renderChecklist() {
+    const room = ROOMS[currentRoom];
+    if (!room) return;
+    const list = document.getElementById('rv-checklist');
+    const countEl = document.getElementById('rv-count');
+    list.textContent = '';
+
+    const items = room.items.map(i => ({ id: i.id, title: i.title, desc: i.desc || '' }))
+      .concat(customItems(currentRoom).map(c => ({ id: c.id, title: c.title, desc: '', custom: true })));
+
+    function updateCount() {
+      const done = items.filter(i => savedChecks[i.id]).length;
+      countEl.textContent = done + ' / ' + items.length;
+    }
+
+    items.forEach(item => {
+      const row = document.createElement('div');
+      row.className = 'check-row' + (savedChecks[item.id] ? ' done' : '');
+
+      const label = document.createElement('label');
+      label.className = 'check-main';
+
+      const cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.checked = !!savedChecks[item.id];
+
+      const box = document.createElement('div');
+      box.className = 'check-text';
+      const t = document.createElement('div');
+      t.className = 'list-title';
+      t.textContent = item.title;
+      box.appendChild(t);
+      if (item.desc) {
+        const d = document.createElement('div');
+        d.className = 'list-desc';
+        d.textContent = item.desc;
+        box.appendChild(d);
+      }
+
+      cb.addEventListener('change', () => {
+        savedChecks[item.id] = cb.checked;
+        writeStore(CHECK_KEY, savedChecks);
+        row.classList.toggle('done', cb.checked);
+        updateCount();
+      });
+
+      label.appendChild(cb);
+      label.appendChild(box);
+      row.appendChild(label);
+
+      if (item.custom) {
+        const del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'del-btn';
+        del.setAttribute('aria-label', '삭제: ' + item.title);
+        del.textContent = '×';
+        del.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          savedCustom[currentRoom] = customItems(currentRoom).filter(c => c.id !== item.id);
+          writeStore(CUSTOM_KEY, savedCustom);
+          if (savedChecks[item.id]) {
+            delete savedChecks[item.id];
+            writeStore(CHECK_KEY, savedChecks);
+          }
+          renderChecklist();
+        });
+        row.appendChild(del);
+      }
+
+      list.appendChild(row);
+    });
+    updateCount();
+  }
 
   function renderRoom(roomId) {
     const room = ROOMS[roomId];
@@ -490,51 +629,33 @@
     document.getElementById('rv-sub').textContent = room.sub;
     document.getElementById('rv-notion').href = room.url;
 
-    const list = document.getElementById('rv-checklist');
-    list.textContent = '';
-
-    const countEl = document.getElementById('rv-count');
-    function updateCount() {
-      const done = room.items.filter(i => savedChecks[i.id]).length;
-      countEl.textContent = done + ' / ' + room.items.length;
-    }
-
-    room.items.forEach(item => {
-      const row = document.createElement('label');
-      row.className = 'check-row' + (savedChecks[item.id] ? ' done' : '');
-
-      const cb = document.createElement('input');
-      cb.type = 'checkbox';
-      cb.checked = !!savedChecks[item.id];
-
-      const box = document.createElement('div');
-      const t = document.createElement('div');
-      t.className = 'list-title';
-      t.textContent = item.title;
-      const d = document.createElement('div');
-      d.className = 'list-desc';
-      d.textContent = item.desc;
-      box.appendChild(t);
-      box.appendChild(d);
-
-      cb.addEventListener('change', () => {
-        savedChecks[item.id] = cb.checked;
-        saveChecks();
-        row.classList.toggle('done', cb.checked);
-        updateCount();
-      });
-
-      row.appendChild(cb);
-      row.appendChild(box);
-      list.appendChild(row);
-    });
-    updateCount();
+    renderChecklist();
 
     const memo = document.getElementById('rv-memo');
     const status = document.getElementById('memo-status');
     status.textContent = '';
     memo.value = localStorage.getItem(MEMO_PREFIX + roomId) || '';
+
+    document.getElementById('rv-add-input').value = '';
   }
+
+  const addForm = document.getElementById('rv-add');
+  const addInput = document.getElementById('rv-add-input');
+  addForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!currentRoom) return;
+    const title = addInput.value.replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (!title) { addInput.focus(); return; }
+    const list = customItems(currentRoom).concat([{
+      id: 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      title: title
+    }]);
+    savedCustom[currentRoom] = list;
+    writeStore(CUSTOM_KEY, savedCustom);
+    addInput.value = '';
+    renderChecklist();
+    addInput.focus();
+  });
 
   function showView(name) {
     const isMap = name === 'map';
@@ -560,7 +681,7 @@
 
   const motionBtn = document.getElementById('toggle-motion');
   const mapWrap = document.getElementById('map-wrap');
-  const MOTION_KEY = 'suna_office_v4_motion';
+  const MOTION_KEY = 'suna_office_v5_motion';
   function setMotion(on) {
     mapWrap.classList.toggle('motion-on', on);
     motionBtn.classList.toggle('on', on);
