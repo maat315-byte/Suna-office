@@ -138,13 +138,20 @@
   .chip.on { background: #FFF3D8; border-color: #E3BA74; color: #7B4A12; }
   .map-wrap {
     position: relative;
+    width: 100%;
+    aspect-ratio: 1329 / 1183;
     border-radius: 22px;
     overflow: hidden;
     border: 1px solid var(--border);
     background: #F4E6D3;
     box-shadow: 0 10px 26px rgba(72, 42, 16, 0.1);
   }
-  .map-wrap img { width: 100%; height: auto; display: block; }
+  .map-wrap picture, .map-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
   .pin {
     position: absolute;
     background: rgba(255, 253, 249, 0.95);
@@ -310,7 +317,7 @@
     <div class="map-wrap motion-on" id="map-wrap">
       <picture>
         <source srcset="office-map.webp" type="image/webp" />
-        <img src="office-map.png" width="1329" height="1183" alt="나의 비서실 오피스 맵" decoding="async" />
+        <img src="office-map.png" alt="나의 비서실 오피스 맵" decoding="async" />
       </picture>
       <button class="pin pin-cmd" data-room="cmd">🎯 지휘실</button>
       <button class="pin pin-meet" data-room="meet">🏛️ 대회의실</button>
