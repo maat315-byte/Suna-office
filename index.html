@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="선아님 비서실" />
@@ -30,7 +30,7 @@
     color: var(--text);
     display: flex;
     justify-content: center;
-    padding: 14px 10px 40px;
+    padding: max(14px, env(safe-area-inset-top)) 10px max(34px, env(safe-area-inset-bottom));
   }
   .app {
     width: 100%;
@@ -144,7 +144,7 @@
     background: #F4E6D3;
     box-shadow: 0 10px 26px rgba(72, 42, 16, 0.1);
   }
-  .map-wrap img { width: 100%; display: block; }
+  .map-wrap img { width: 100%; height: auto; display: block; }
   .pin {
     position: absolute;
     background: rgba(255, 253, 249, 0.95);
