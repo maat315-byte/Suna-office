@@ -1,10 +1,13 @@
 # 선아님 비서실
 
 A cute 3D clay-style personal assistant office dashboard.
-Open `index.html` in a browser: tap a room pin on the office map to step inside, tick off to-dos, and keep notes.
 
-- `index.html` — the dashboard (tabs: 오피스 맵 · 회의실 · 작업실 · 비서현황 · AI한도 · 메모)
-- `office-map.png` — the office map artwork
+- `index.html` — the dashboard. Six tabs: `🗺️ 전체 지도` plus the five rooms `🎯 지휘실` · `📋 프로젝트 운영팀` · `📣 마케팅 운영팀` · `💰 재무지원팀` · `☕ 라운지`. Tapping a room pin on the office map (or its tab) opens that room.
+- `office-map.webp` / `office-map.png` — the office map artwork
 - `apple-touch-icon.png` — home-screen icon (iOS: Share → Add to Home Screen)
 
-Check marks and notes are saved only in your own browser (`localStorage`). No accounts, no analytics, no personal data.
+Each room shows a `노션에서 이 부서 열기 ↗` button that opens that room's Notion page in a new tab,
+plus a quick checklist and a memo pad. The Notion pages open only for their owner's logged-in account.
+
+Check marks, the memo pad, and the motion toggle are saved only in the visitor's own browser
+(`localStorage`). No accounts, no analytics, no personal data in this repository.

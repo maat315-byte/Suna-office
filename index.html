@@ -7,9 +7,10 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="선아님 비서실" />
 <meta name="theme-color" content="#F8F1E7" />
+<meta name="color-scheme" content="light" />
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <link rel="icon" type="image/png" href="apple-touch-icon.png" />
-<title>선아님 비서실</title>
+<title>선아님 비서실 · 5개 방</title>
 <style>
   :root {
     --bg: #F8F1E7;
@@ -24,13 +25,14 @@
     --green-bg: #E5F6EC;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
     background: #EFE7DC;
     color: var(--text);
     display: flex;
     justify-content: center;
-    padding: max(14px, env(safe-area-inset-top)) 10px max(34px, env(safe-area-inset-bottom));
+    padding: max(14px, env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) max(34px, env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left));
   }
   .app {
     width: 100%;
@@ -45,63 +47,65 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 8px;
     margin-bottom: 14px;
   }
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
   .avatar {
-    width: 44px;
-    height: 44px;
+    width: 44px; height: 44px; flex: 0 0 auto;
     border-radius: 50%;
     background: linear-gradient(145deg, #FFF7E8, #F4DFBE);
     border: 1px solid var(--border);
-    display: grid;
-    place-items: center;
+    display: grid; place-items: center;
     font-size: 22px;
   }
   .brand h1 { font-size: 17px; font-weight: 800; letter-spacing: -0.3px; }
   .brand .sub { font-size: 12px; color: var(--muted); margin-top: 2px; display: flex; align-items: center; gap: 5px; }
-  .dot-green { width: 7px; height: 7px; border-radius: 50%; background: var(--green); display: inline-block; }
+  .dot-green { width: 7px; height: 7px; border-radius: 50%; background: var(--green); display: inline-block; flex: 0 0 auto; }
   .live-pill {
+    flex: 0 0 auto;
     background: var(--green-bg);
     color: #167A41;
     border: 1px solid #BCE5CB;
     border-radius: 999px;
-    padding: 6px 11px;
-    font-size: 11.5px;
+    padding: 6px 10px;
+    font-size: 11px;
     font-weight: 700;
-    display: flex;
-    align-items: center;
-    gap: 5px;
+    display: flex; align-items: center; gap: 5px;
   }
+
+  /* tabs */
   .tabs {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
+    gap: 7px;
     margin-bottom: 14px;
   }
   .tab {
     border: 1px solid transparent;
     background: transparent;
     color: var(--muted);
-    font-size: 12.5px;
+    font-family: inherit;
+    font-size: 12px;
     font-weight: 700;
-    padding: 9px 6px;
+    padding: 9px 4px;
     border-radius: 999px;
     cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 4px;
+    display: flex; align-items: center; justify-content: center; gap: 3px;
+    white-space: nowrap;
+    letter-spacing: -0.3px;
+    transition: background 0.15s ease, color 0.15s ease;
   }
   .tab.active {
     background: var(--accent);
     color: #FFFDF9;
     box-shadow: 0 6px 14px rgba(139, 78, 32, 0.25);
   }
+
+  .view { display: none; }
+  .view.active { display: block; }
+
+  /* map view */
   .banner {
     background: linear-gradient(135deg, #FFFDF9 0%, #F7EBDC 100%);
     border: 1px solid var(--border);
@@ -110,19 +114,26 @@
     margin-bottom: 12px;
   }
   .banner-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    font-size: 11px;
-    font-weight: 700;
-    color: var(--accent);
-    background: #F4E2CC;
-    padding: 3px 9px;
-    border-radius: 999px;
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 11px; font-weight: 700; color: var(--accent);
+    background: #F4E2CC; padding: 3px 9px; border-radius: 999px;
     margin-bottom: 8px;
   }
   .banner h2 { font-size: 17px; font-weight: 800; letter-spacing: -0.3px; margin-bottom: 4px; }
   .banner p { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+  .hub-btn {
+    margin-top: 11px;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    background: var(--accent);
+    color: #FFFDF9;
+    text-decoration: none;
+    font-size: 13.5px; font-weight: 800;
+    padding: 12px 12px;
+    border-radius: 14px;
+    box-shadow: 0 8px 18px rgba(139, 78, 32, 0.22);
+  }
+  .hub-btn:active { transform: scale(0.985); }
+
   .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
   .chip {
     background: var(--card);
@@ -132,10 +143,12 @@
     font-size: 11.5px;
     font-weight: 700;
     color: var(--text);
-    cursor: pointer;
+    display: flex; align-items: center; gap: 5px;
     user-select: none;
   }
+  .chip.btn { cursor: pointer; }
   .chip.on { background: #FFF3D8; border-color: #E3BA74; color: #7B4A12; }
+
   .map-wrap {
     position: relative;
     width: 100%;
@@ -154,119 +167,145 @@
   }
   .pin {
     position: absolute;
+    transform: translate(-50%, -50%);
     background: rgba(255, 253, 249, 0.95);
     border: 1.5px solid #D9C1A3;
     border-radius: 999px;
-    padding: 6px 11px;
-    font-size: 12px;
+    padding: 6px 10px;
+    font-family: inherit;
+    font-size: 11.5px;
     font-weight: 800;
+    letter-spacing: -0.3px;
     color: var(--text);
-    box-shadow: 0 5px 14px rgba(45, 25, 10, 0.2);
+    box-shadow: 0 5px 14px rgba(45, 25, 10, 0.22);
     cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 4px;
+    display: flex; align-items: center; gap: 3px;
+    white-space: nowrap;
+    z-index: 2;
   }
-  .pin:active { transform: scale(0.95); }
+  .pin:active { transform: translate(-50%, -50%) scale(0.94); }
   .motion-on .pin { animation: float 3.2s ease-in-out infinite; }
-  .motion-on .pin:nth-child(3) { animation-delay: 0.6s; }
-  .motion-on .pin:nth-child(4) { animation-delay: 1.2s; }
-  .motion-on .pin:nth-child(5) { animation-delay: 1.8s; }
+  .motion-on .pin-project { animation-delay: 0.5s; }
+  .motion-on .pin-marketing { animation-delay: 1.0s; }
+  .motion-on .pin-finance { animation-delay: 1.5s; }
+  .motion-on .pin-lounge { animation-delay: 2.0s; }
   @keyframes float {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-4px); }
+    0%, 100% { transform: translate(-50%, -50%); }
+    50% { transform: translate(-50%, calc(-50% - 4px)); }
   }
-  .pin-cmd { top: 38%; left: 42%; }
-  .pin-meet { top: 44%; left: 8%; }
-  .pin-work { top: 53%; right: 7%; }
-  .pin-lounge { bottom: 10%; left: 36%; }
+  /* pin positions: 5 stations on the office map */
+  .pin-cmd       { left: 48%; top: 40%; }
+  .pin-project   { left: 65%; top: 51%; }
+  .pin-marketing { left: 84%; top: 59%; }
+  .pin-finance   { left: 69%; top: 72%; }
+  .pin-lounge    { left: 33%; top: 79%; }
+  @media (max-width: 380px) {
+    .pin { font-size: 10.5px; padding: 5px 8px; }
+    .tab { font-size: 11px; }
+  }
 
-  .panel {
-    display: none;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 16px;
-  }
-  .panel.active { display: block; }
-  .panel h3 { font-size: 15px; font-weight: 800; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
-  .list-item {
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 11px 12px;
-    margin-bottom: 8px;
-  }
-  .list-item:last-child { margin-bottom: 0; }
-  .list-title { font-size: 13px; font-weight: 800; margin-bottom: 3px; }
-  .list-desc { font-size: 12px; color: var(--muted); line-height: 1.45; }
-  .badge {
-    display: inline-block;
-    font-size: 10.5px;
-    font-weight: 700;
-    padding: 2px 7px;
-    border-radius: 999px;
-    background: var(--accent-soft);
-    color: var(--accent);
-    margin-left: 6px;
-  }
+  /* room view */
   .room-view {
-    display: none;
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: 22px;
     padding: 16px;
-    animation: fadeIn 0.2s ease;
+    animation: fadeIn 0.22s ease;
   }
-  .room-view.active { display: block; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  .room-top {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; margin-bottom: 12px;
+  }
   .back-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
+    display: inline-flex; align-items: center; gap: 5px;
     background: var(--card-soft);
     border: 1px solid var(--border);
     border-radius: 999px;
     padding: 6px 12px;
-    font-size: 12px;
-    font-weight: 700;
+    font-family: inherit;
+    font-size: 12px; font-weight: 700;
     color: var(--text);
     cursor: pointer;
-    margin-bottom: 12px;
   }
+  .room-step { font-size: 11px; font-weight: 700; color: var(--muted); }
   .room-hero {
-    background: linear-gradient(135deg, #FFF7E8, #F4E2CC);
+    background: linear-gradient(135deg, #FFFDF9, var(--room-soft, #F4E2CC));
     border: 1px solid var(--border);
     border-radius: 16px;
     padding: 14px;
     margin-bottom: 12px;
   }
-  .room-hero h3 { font-size: 16px; font-weight: 800; margin-bottom: 4px; }
+  .room-hero h3 { font-size: 16px; font-weight: 800; margin-bottom: 4px; letter-spacing: -0.3px; }
   .room-hero p { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+
+  .notion-btn {
+    display: flex; align-items: center; justify-content: center; gap: 7px;
+    text-decoration: none;
+    background: linear-gradient(135deg, var(--room-accent, #8B4E20), #5E3416);
+    color: #FFFDF9;
+    font-size: 15px; font-weight: 800; letter-spacing: -0.2px;
+    padding: 15px 14px;
+    border-radius: 16px;
+    box-shadow: 0 10px 22px rgba(72, 42, 16, 0.24);
+  }
+  .notion-btn:active { transform: scale(0.985); }
+  .notion-btn .arrow { font-size: 16px; }
+  .notion-note {
+    font-size: 11px; color: var(--muted);
+    text-align: center; margin: 7px 0 16px; line-height: 1.4;
+  }
+
+  .sec-title {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    font-size: 13px; font-weight: 800;
+    margin: 0 0 9px;
+  }
+  .count {
+    font-size: 11px; font-weight: 700; color: var(--muted);
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: 999px; padding: 2px 9px;
+  }
   .check-row {
-    display: flex;
-    align-items: flex-start;
-    gap: 8px;
+    display: flex; align-items: flex-start; gap: 9px;
     background: var(--bg);
     border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 10px 12px;
+    border-radius: 14px;
+    padding: 11px 12px;
     margin-bottom: 8px;
     cursor: pointer;
   }
-  .check-row input { margin-top: 3px; accent-color: var(--accent); }
+  .check-row input {
+    width: 18px; height: 18px; flex: 0 0 auto;
+    margin-top: 1px;
+    accent-color: var(--room-accent, #8B4E20);
+  }
+  .list-title { font-size: 13px; font-weight: 800; margin-bottom: 3px; }
+  .list-desc { font-size: 11.5px; color: var(--muted); line-height: 1.45; }
+  .check-row.done { background: #F6F1E9; }
   .check-row.done .list-title { text-decoration: line-through; color: var(--muted); }
+
+  .memo-wrap { margin-top: 16px; }
   textarea {
     width: 100%;
-    min-height: 150px;
+    min-height: 130px;
     border-radius: 14px;
     border: 1px solid var(--border);
     background: var(--bg);
     padding: 12px;
     font-family: inherit;
     font-size: 13px;
+    line-height: 1.55;
     color: var(--text);
+    resize: vertical;
   }
+  textarea:focus { outline: 2px solid var(--accent-soft); outline-offset: 1px; }
+  .memo-status {
+    font-size: 11px; color: var(--muted);
+    text-align: right; margin-top: 5px; height: 14px;
+    transition: opacity 0.25s ease;
+  }
+
   .foot {
     text-align: center;
     font-size: 11px;
@@ -286,32 +325,31 @@
         <div class="sub"><span class="dot-green"></span> 나만의 비서실</div>
       </div>
     </div>
-    <div class="live-pill"><span class="dot-green"></span> 실시간 연결</div>
+    <div class="live-pill"><span class="dot-green"></span> 5개 방</div>
   </div>
 
-  <div class="tabs">
-    <button class="tab active" data-tab="map">🗺️ 오피스 맵</button>
-    <button class="tab" data-tab="meeting">💬 회의실</button>
-    <button class="tab" data-tab="work">📋 작업실</button>
-    <button class="tab" data-tab="staff">📊 비서현황</button>
-    <button class="tab" data-tab="limit">⚡ AI한도</button>
-    <button class="tab" data-tab="memo">📝 메모</button>
+  <div class="tabs" role="tablist" aria-label="비서실 방 선택">
+    <button class="tab active" role="tab" aria-selected="true" data-view="map">🗺️ 전체 지도</button>
+    <button class="tab" role="tab" aria-selected="false" data-view="cmd">🎯 지휘실</button>
+    <button class="tab" role="tab" aria-selected="false" data-view="project">📋 프로젝트</button>
+    <button class="tab" role="tab" aria-selected="false" data-view="marketing">📣 마케팅</button>
+    <button class="tab" role="tab" aria-selected="false" data-view="finance">💰 재무</button>
+    <button class="tab" role="tab" aria-selected="false" data-view="lounge">☕ 라운지</button>
   </div>
 
-  <!-- 1. 오피스 맵 -->
-  <div id="panel-map" class="panel active" style="background:transparent;border:none;padding:0;">
+  <!-- 전체 지도 -->
+  <section id="view-map" class="view active" role="tabpanel" aria-label="전체 지도">
     <div class="banner">
       <div class="banner-tag">👑 나의 비서실 본부</div>
-      <h2>비서 4명이 대기 중이에요</h2>
-      <p>방 버튼을 누르면 실제로 방 안으로 들어가요!</p>
+      <h2>5개 방이 대기 중이에요</h2>
+      <p>방 이름을 누르면 그 방으로 들어가요. 방 안에서 노션 부서 페이지를 바로 열 수 있어요.</p>
+      <a class="hub-btn" href="https://app.notion.com/p/4262ede772008104aa56e624c80066be" target="_blank" rel="noopener noreferrer">👑 노션 비서실 전체 열기 ↗</a>
     </div>
 
     <div class="chips">
-      <div class="chip">🗺️ 기본</div>
-      <div class="chip on">🧸 클레이</div>
-      <div class="chip on" id="toggle-motion">✨ 움직임 ON</div>
-      <div class="chip"><span class="dot-green"></span> 4개 방 가동</div>
-      <div class="chip">👥 ON 5명</div>
+      <div class="chip">🗺️ 전체 지도</div>
+      <div class="chip btn on" id="toggle-motion">✨ 움직임 ON</div>
+      <div class="chip"><span class="dot-green"></span> 5개 방 가동</div>
     </div>
 
     <div class="map-wrap motion-on" id="map-wrap">
@@ -319,204 +357,236 @@
         <source srcset="office-map.webp" type="image/webp" />
         <img src="office-map.png" alt="나의 비서실 오피스 맵" decoding="async" />
       </picture>
-      <button class="pin pin-cmd" data-room="cmd">🎯 지휘실</button>
-      <button class="pin pin-meet" data-room="meet">🏛️ 대회의실</button>
-      <button class="pin pin-work" data-room="work">💻 작업실</button>
-      <button class="pin pin-lounge" data-room="lounge">☕ 라운지</button>
+      <button class="pin pin-cmd" data-room="cmd" aria-label="지휘실 열기">🎯 지휘실</button>
+      <button class="pin pin-project" data-room="project" aria-label="프로젝트 운영팀 열기">📋 프로젝트</button>
+      <button class="pin pin-marketing" data-room="marketing" aria-label="마케팅 운영팀 열기">📣 마케팅</button>
+      <button class="pin pin-finance" data-room="finance" aria-label="재무지원팀 열기">💰 재무</button>
+      <button class="pin pin-lounge" data-room="lounge" aria-label="라운지 열기">☕ 라운지</button>
     </div>
-  </div>
+  </section>
 
-  <!-- 방 안 화면 (실제 입장) -->
-  <div id="room-view" class="room-view">
-    <button class="back-btn" id="back-to-map">← 오피스 맵으로 돌아가기</button>
+  <!-- 방 안 화면 -->
+  <section id="view-room" class="view room-view" role="tabpanel" aria-label="방 안">
+    <div class="room-top">
+      <button class="back-btn" id="back-to-map">← 전체 지도</button>
+      <span class="room-step" id="rv-step"></span>
+    </div>
     <div class="room-hero">
       <h3 id="rv-title"></h3>
       <p id="rv-sub"></p>
     </div>
-    <div id="rv-body"></div>
-  </div>
+    <a class="notion-btn" id="rv-notion" href="#" target="_blank" rel="noopener noreferrer">노션에서 이 부서 열기 <span class="arrow">↗</span></a>
+    <div class="notion-note">선아님 노션에 로그인된 기기에서만 열려요.</div>
 
-  <!-- 2. 회의실 -->
-  <div id="panel-meeting" class="panel">
-    <h3>🏛️ 대회의실 · 주요 안건</h3>
-    <div class="list-item">
-      <div class="list-title">📅 이번 주 일정 한눈에 보기 <span class="badge">진행 중</span></div>
-      <div class="list-desc">약속·마감이 있는 요일만 알려 주시면 캘린더에 정리해 드려요.</div>
-    </div>
-    <div class="list-item">
-      <div class="list-title">🎯 이번 달 목표 하나 고르기 <span class="badge">결정 필요</span></div>
-      <div class="list-desc">운동 · 공부 · 재테크 중 먼저 시작할 것 하나만 골라 주세요.</div>
-    </div>
-    <div class="list-item">
-      <div class="list-title">🎨 주말 문화생활 후보 4곳</div>
-      <div class="list-desc">전시·공연 후보를 정리해 두었어요. 끌리는 곳을 알려 주시면 예약까지 도와드려요.</div>
-    </div>
-  </div>
+    <div class="sec-title"><span>✅ 이 방 체크리스트</span><span class="count" id="rv-count">0 / 0</span></div>
+    <div id="rv-checklist"></div>
 
-  <!-- 3. 작업실 -->
-  <div id="panel-work" class="panel">
-    <h3>📋 작업실 · 진행 중인 업무</h3>
-    <div class="list-item">
-      <div class="list-title">📍 가고 싶은 곳 리스트 정리 <span class="badge">진행 중</span></div>
-      <div class="list-desc">맛집·카페·전시 후보를 구역별로 묶어 지도에 저장하고 있어요.</div>
+    <div class="memo-wrap">
+      <div class="sec-title"><span>📝 이 방 메모</span></div>
+      <textarea id="rv-memo" placeholder="이 방에서 기억할 것을 적어 두면 이 브라우저에만 저장돼요."></textarea>
+      <div class="memo-status" id="memo-status"></div>
     </div>
-    <div class="list-item">
-      <div class="list-title">🧹 미사용 계정 정리 <span class="badge">3건 진행 중</span></div>
-      <div class="list-desc">쓰지 않는 사이트 계정을 찾아 탈퇴를 요청하고 회신을 기다리고 있어요.</div>
-    </div>
-    <div class="list-item">
-      <div class="list-title">📬 받은 편지함 실시간 워치 <span class="badge">가동 중</span></div>
-      <div class="list-desc">중요한 메일이 오면 바로 알려 드리고, 필요하면 세 줄로 요약해 드려요.</div>
-    </div>
-  </div>
+  </section>
 
-  <!-- 4. 비서현황 -->
-  <div id="panel-staff" class="panel">
-    <h3>📊 비서현황 · 5명 근무 중</h3>
-    <div class="list-item">
-      <div class="list-title">🥒 피클 (총괄 비서) <span class="badge">지휘실</span></div>
-      <div class="list-desc">일정 조율, 메일 확인, 알림 예약 및 전체 업무 총괄</div>
-    </div>
-    <div class="list-item">
-      <div class="list-title">🦊 여우 (메일·일정 담당) <span class="badge">작업실</span></div>
-      <div class="list-desc">받은 메일 정리, 답장 초안 작성, 놓친 일정 알림</div>
-    </div>
-    <div class="list-item">
-      <div class="list-title">🐑 양 (자료 조사 담당) <span class="badge">작업실</span></div>
-      <div class="list-desc">생활 정보와 지원 제도를 찾아 비교해 드리기</div>
-    </div>
-    <div class="list-item">
-      <div class="list-title">🐧 펭귄 (지도·쇼핑 실행) <span class="badge">작업실</span></div>
-      <div class="list-desc">장소 저장, 장보기·쇼핑몰 로그인 연동</div>
-    </div>
-    <div class="list-item">
-      <div class="list-title">🐰 토끼 (휴식 &amp; 영어 파트너) <span class="badge">라운지</span></div>
-      <div class="list-desc">따뜻한 차 한 잔과 함께 영어 스피킹 연습 대기 중</div>
-    </div>
-  </div>
-
-  <!-- 5. AI한도 -->
-  <div id="panel-limit" class="panel">
-    <h3>⚡ AI한도 &amp; 연결 상태</h3>
-    <div class="list-item">
-      <div class="list-title">현재 플랜 · Free plan</div>
-      <div class="list-desc">아침 브리핑과 예약 알림이 정상 등록되어 있어요.</div>
-    </div>
-    <div class="list-item">
-      <div class="list-title">연결된 계정</div>
-      <div class="list-desc">메일 · 연락처 · 지도 로그인이 연결되어 있어요.</div>
-    </div>
-  </div>
-
-  <!-- 6. 메모 -->
-  <div id="panel-memo" class="panel">
-    <h3>📝 메모장</h3>
-    <textarea id="memo-box" placeholder="여기에 메모를 적어 두면 이 브라우저에 자동 저장돼요."></textarea>
-  </div>
-
-  <div class="foot">체크 표시와 메모는 이 브라우저에만 저장돼요.</div>
+  <div class="foot">체크 표시와 메모는 이 브라우저(아이폰)에만 저장돼요. 비서실 웹페이지에는 개인정보가 담기지 않아요.</div>
 </div>
 
 <script>
-  const tabs = document.querySelectorAll('.tab');
-  const panels = {
-    map: document.getElementById('panel-map'),
-    meeting: document.getElementById('panel-meeting'),
-    work: document.getElementById('panel-work'),
-    staff: document.getElementById('panel-staff'),
-    limit: document.getElementById('panel-limit'),
-    memo: document.getElementById('panel-memo'),
-  };
-  const roomView = document.getElementById('room-view');
-
-  function showTab(name) {
-    roomView.classList.remove('active');
-    tabs.forEach(b => b.classList.toggle('active', b.dataset.tab === name));
-    Object.entries(panels).forEach(([k, p]) => p.classList.toggle('active', k === name));
-  }
-
-  tabs.forEach(btn => btn.addEventListener('click', () => showTab(btn.dataset.tab)));
-
-  const roomData = {
+  const ROOMS = {
     cmd: {
-      title: '🎯 지휘실 · 총괄 피클',
-      sub: '피클이 창가 책상에서 나의 하루와 할 일을 지키고 있어요.',
+      step: '1 / 5',
+      title: '🎯 지휘실',
+      sub: '전체 방향과 오늘의 우선순위를 모아 두는 총괄 데스크예요.',
+      url: 'https://app.notion.com/p/4262ede772008116a287d074783457b8',
+      accent: '#8B4E20',
+      soft: '#F4E2CC',
       items: [
-        { id: 'c1', title: '📅 오늘의 주요 일정 확인', desc: '아침 브리핑에서 오늘 약속과 마감을 먼저 알려 드려요.' },
-        { id: 'c2', title: '📬 이메일·알림 브리핑', desc: '중요한 메일만 골라 세 줄로 요약해 드려요.' },
-        { id: 'c3', title: '🗂️ 이번 주 마감 정리', desc: '요일별로 마감이 있는 일만 모아 보여 드려요.' }
+        { id: 'cmd1', title: '오늘의 원포인트 1개 고르기', desc: '브리핑에서 짚어 준 한 가지만 오늘 안에 끝내기' },
+        { id: 'cmd2', title: '이번 주 일정·마감 확인', desc: '약속과 마감이 있는 날만 빠르게 훑어보기' },
+        { id: 'cmd3', title: '이번 달 방향 한 줄 적기', desc: '이번 달에 가장 힘을 실을 것 하나를 메모에 남기기' }
       ]
     },
-    meet: {
-      title: '🏛️ 대회의실 · 결정이 필요한 안건',
-      sub: '선택해 주시면 바로 실행할 안건들이 테이블 위에 놓여 있어요.',
+    project: {
+      step: '2 / 5',
+      title: '📋 프로젝트 운영팀',
+      sub: '진행 중인 프로젝트가 멈추지 않게 굴러가도록 챙기는 팀이에요.',
+      url: 'https://app.notion.com/p/4262ede772008173a4ddd000e8fe4907',
+      accent: '#2F6E8F',
+      soft: '#DCEAF2',
       items: [
-        { id: 'm1', title: '🎨 주말 문화생활 후보 4곳', desc: '끌리는 곳을 골라 주시면 예약까지 도와드려요.' },
-        { id: 'm2', title: '🛒 장보기·쇼핑 사이트 로그인 연결', desc: '쓰시는 사이트를 알려 주시면 로그인을 준비해 둘게요.' },
-        { id: 'm3', title: '✈️ 다음 여행 후보 정리', desc: '가고 싶은 도시와 시기만 알려 주세요. 일정표를 만들어 드려요.' }
+        { id: 'prj1', title: '진행 중 프로젝트 목록 확인', desc: '지금 돌아가는 일이 몇 개인지 한눈에 보기' },
+        { id: 'prj2', title: '이번 주 마감 항목 체크', desc: '요일별 마감 중 이번 주에 걸린 것만 확인' },
+        { id: 'prj3', title: '다음 액션 1개 정하기', desc: '오늘 바로 움직일 수 있는 한 걸음 정하기' }
       ]
     },
-    work: {
-      title: '💻 작업실 · 여우·양·펭귄 근무 중',
-      sub: '세 비서가 모니터 앞에서 일을 동시에 처리하고 있어요.',
+    marketing: {
+      step: '3 / 5',
+      title: '📣 마케팅 운영팀',
+      sub: '콘텐츠와 채널 운영 기록을 모아 두는 팀이에요.',
+      url: 'https://app.notion.com/p/4262ede77200819fa52dd407d83d11a3',
+      accent: '#B5487A',
+      soft: '#F6DCE8',
       items: [
-        { id: 'w1', title: '📍 가고 싶은 곳 리스트 정리', desc: '맛집·카페·전시 후보를 구역별로 묶어 저장 중이에요.' },
-        { id: 'w2', title: '🧹 미사용 계정 정리 3건', desc: '탈퇴 요청을 보내고 회신을 추적하고 있어요.' },
-        { id: 'w3', title: '📬 중요 메일 2건 확인 대기', desc: '필요하시면 열어서 핵심만 요약해 드릴게요.' }
+        { id: 'mkt1', title: '이번 주 콘텐츠 계획 확인', desc: '올릴 글·영상 개수와 주제 정해 두기' },
+        { id: 'mkt2', title: '업로드·예약 발행 체크', desc: '예약해 둔 발행이 빠지지 않았는지 확인' },
+        { id: 'mkt3', title: '반응 좋았던 글 1개 기록', desc: '잘 된 콘텐츠의 이유를 한 줄로 남겨 두기' }
+      ]
+    },
+    finance: {
+      step: '4 / 5',
+      title: '💰 재무지원팀',
+      sub: '서류와 돈에 관한 일을 정리해 두는 지원팀이에요.',
+      url: 'https://app.notion.com/p/4262ede772008175b4acf0c69d17d285',
+      accent: '#3F7A4E',
+      soft: '#DCEEDF',
+      items: [
+        { id: 'fin1', title: '제출 서류·마감일 확인', desc: '이번 주에 내야 할 서류와 날짜 확인' },
+        { id: 'fin2', title: '이번 달 고정비 점검', desc: '빠져나가는 돈 중 줄일 수 있는 것 찾기' },
+        { id: 'fin3', title: '진행 중인 신청·환급 상황 체크', desc: '결과를 기다리는 건이 어디까지 왔는지 확인' }
       ]
     },
     lounge: {
-      title: '☕ 라운지 · 토끼의 휴식 & 영어 코너',
-      sub: '따뜻한 차를 마시며 쉬는 공간이에요. 영어 스피킹 연습도 여기서!',
+      step: '5 / 5',
+      title: '☕ 라운지 · 개인여가 & 성장기록팀',
+      sub: '쉬어 가는 자리이자, 배움과 여가 기록을 남기는 공간이에요.',
+      url: 'https://app.notion.com/p/4262ede77200813eb2eedf3c48efbc40',
+      accent: '#7A5B9E',
+      soft: '#E7DFF3',
       items: [
-        { id: 'l1', title: '🗣️ 영어 3줄 자기소개 복습', desc: '이름 · 하는 일 · 좋아하는 것 순서로 말해 보기' },
-        { id: 'l2', title: '📞 원하실 때 언제든 영어 스피킹 연습', desc: '준비되면 말씀해 주세요. 바로 연습을 시작할게요.' }
+        { id: 'lng1', title: '이번 주 독서 1권', desc: '읽는 중인 책 마무리하고 한 줄 감상 남기기' },
+        { id: 'lng2', title: '영어 스피킹 5분', desc: '오늘 있었던 일 세 문장으로 말해 보기' },
+        { id: 'lng3', title: '이번 달 전시·여행 후보 1개', desc: '가 보고 싶은 곳 하나 골라 두기' }
       ]
     }
   };
 
-  const savedChecks = JSON.parse(localStorage.getItem('suna_office_checks') || '{}');
+  const CHECK_KEY = 'suna_office_v4_checks';
+  const MEMO_PREFIX = 'suna_office_v4_memo_';
+
+  const tabs = Array.from(document.querySelectorAll('.tab'));
+  const viewMap = document.getElementById('view-map');
+  const viewRoom = document.getElementById('view-room');
+  const backBtn = document.getElementById('back-to-map');
+
+  let savedChecks = {};
+  try { savedChecks = JSON.parse(localStorage.getItem(CHECK_KEY) || '{}') || {}; } catch (e) { savedChecks = {}; }
+
+  function saveChecks() {
+    try { localStorage.setItem(CHECK_KEY, JSON.stringify(savedChecks)); } catch (e) {}
+  }
+
+  let currentRoom = null;
+
+  function renderRoom(roomId) {
+    const room = ROOMS[roomId];
+    if (!room) return;
+    currentRoom = roomId;
+
+    viewRoom.style.setProperty('--room-accent', room.accent);
+    viewRoom.style.setProperty('--room-soft', room.soft);
+
+    document.getElementById('rv-step').textContent = '방 ' + room.step;
+    document.getElementById('rv-title').textContent = room.title;
+    document.getElementById('rv-sub').textContent = room.sub;
+    document.getElementById('rv-notion').href = room.url;
+
+    const list = document.getElementById('rv-checklist');
+    list.textContent = '';
+
+    const countEl = document.getElementById('rv-count');
+    function updateCount() {
+      const done = room.items.filter(i => savedChecks[i.id]).length;
+      countEl.textContent = done + ' / ' + room.items.length;
+    }
+
+    room.items.forEach(item => {
+      const row = document.createElement('label');
+      row.className = 'check-row' + (savedChecks[item.id] ? ' done' : '');
+
+      const cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.checked = !!savedChecks[item.id];
+
+      const box = document.createElement('div');
+      const t = document.createElement('div');
+      t.className = 'list-title';
+      t.textContent = item.title;
+      const d = document.createElement('div');
+      d.className = 'list-desc';
+      d.textContent = item.desc;
+      box.appendChild(t);
+      box.appendChild(d);
+
+      cb.addEventListener('change', () => {
+        savedChecks[item.id] = cb.checked;
+        saveChecks();
+        row.classList.toggle('done', cb.checked);
+        updateCount();
+      });
+
+      row.appendChild(cb);
+      row.appendChild(box);
+      list.appendChild(row);
+    });
+    updateCount();
+
+    const memo = document.getElementById('rv-memo');
+    const status = document.getElementById('memo-status');
+    status.textContent = '';
+    memo.value = localStorage.getItem(MEMO_PREFIX + roomId) || '';
+  }
+
+  function showView(name) {
+    const isMap = name === 'map';
+    viewMap.classList.toggle('active', isMap);
+    viewRoom.classList.toggle('active', !isMap);
+    if (!isMap) renderRoom(name);
+
+    tabs.forEach(b => {
+      const on = b.dataset.view === name;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  tabs.forEach(btn => btn.addEventListener('click', () => showView(btn.dataset.view)));
 
   document.querySelectorAll('.pin').forEach(pin => {
-    pin.addEventListener('click', () => {
-      const r = roomData[pin.dataset.room];
-      panels.map.classList.remove('active');
-      roomView.classList.add('active');
-      document.getElementById('rv-title').textContent = r.title;
-      document.getElementById('rv-sub').textContent = r.sub;
-      const body = document.getElementById('rv-body');
-      body.innerHTML = '';
-      r.items.forEach(item => {
-        const row = document.createElement('label');
-        row.className = 'check-row' + (savedChecks[item.id] ? ' done' : '');
-        row.innerHTML = `<input type="checkbox" ${savedChecks[item.id] ? 'checked' : ''} /><div><div class="list-title">${item.title}</div><div class="list-desc">${item.desc}</div></div>`;
-        const cb = row.querySelector('input');
-        cb.addEventListener('change', () => {
-          savedChecks[item.id] = cb.checked;
-          localStorage.setItem('suna_office_checks', JSON.stringify(savedChecks));
-          row.classList.toggle('done', cb.checked);
-        });
-        body.appendChild(row);
-      });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
+    pin.addEventListener('click', () => showView(pin.dataset.room));
   });
 
-  document.getElementById('back-to-map').addEventListener('click', () => showTab('map'));
+  backBtn.addEventListener('click', () => showView('map'));
 
   const motionBtn = document.getElementById('toggle-motion');
   const mapWrap = document.getElementById('map-wrap');
-  motionBtn.addEventListener('click', () => {
-    const on = mapWrap.classList.toggle('motion-on');
+  const MOTION_KEY = 'suna_office_v4_motion';
+  function setMotion(on) {
+    mapWrap.classList.toggle('motion-on', on);
     motionBtn.classList.toggle('on', on);
     motionBtn.textContent = on ? '✨ 움직임 ON' : '⏸️ 움직임 OFF';
+    try { localStorage.setItem(MOTION_KEY, on ? '1' : '0'); } catch (e) {}
+  }
+  let motionOn = true;
+  try { motionOn = localStorage.getItem(MOTION_KEY) !== '0'; } catch (e) {}
+  setMotion(motionOn);
+  motionBtn.addEventListener('click', () => setMotion(!mapWrap.classList.contains('motion-on')));
+
+  const memoBox = document.getElementById('rv-memo');
+  const memoStatus = document.getElementById('memo-status');
+  let statusTimer = null;
+  memoBox.addEventListener('input', () => {
+    if (!currentRoom) return;
+    try { localStorage.setItem(MEMO_PREFIX + currentRoom, memoBox.value); } catch (e) {}
+    memoStatus.textContent = '저장됨';
+    clearTimeout(statusTimer);
+    statusTimer = setTimeout(() => { memoStatus.textContent = ''; }, 1400);
   });
 
-  const memoBox = document.getElementById('memo-box');
-  memoBox.value = localStorage.getItem('suna_office_memo') || '';
-  memoBox.addEventListener('input', () => {
-    localStorage.setItem('suna_office_memo', memoBox.value);
-  });
+  // deep link: ?room=cmd
+  const params = new URLSearchParams(location.search);
+  const startRoom = params.get('room');
+  if (startRoom && ROOMS[startRoom]) showView(startRoom);
 </script>
 </body>
 </html>
