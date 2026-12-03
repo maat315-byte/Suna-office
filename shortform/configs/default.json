@@ -1,0 +1,115 @@
+{
+  "_comment": "숏폼 자동편집 규칙. 이 파일을 복사해 채널별 규칙을 만들고 --config 로 지정하세요. 시간은 초 단위.",
+
+  "output": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "crf": 20,
+    "preset": "medium",
+    "audio_bitrate": "192k",
+    "loudnorm": true,
+    "target_lufs": -14
+  },
+
+  "reframe": {
+    "_comment": "가로 영상을 9:16으로 바꾸는 방식: blur(흐린 배경 채움) | crop(가운데 잘라내기) | pad(검은 여백)",
+    "mode": "blur",
+    "blur_strength": 24,
+    "zoom": 1.0
+  },
+
+  "cut": {
+    "_comment": "remove: 잘라낼 구간 목록 [\"0:05-0:08.5\", ...]. trim: 사용할 전체 범위 \"0:02-1:30\" (null이면 전체)",
+    "remove": [],
+    "trim": null,
+    "min_segment": 0.25,
+    "audio_fade": 0.012
+  },
+
+  "silence": {
+    "_comment": "method: whisper(말소리 단어 타임스탬프 기준) | ffmpeg(소리 크기 기준)",
+    "enabled": true,
+    "method": "whisper",
+    "min_silence": 0.6,
+    "padding": 0.15,
+    "noise_db": -35
+  },
+
+  "whisper": {
+    "model": "small",
+    "language": "ko",
+    "device": "cpu",
+    "compute_type": "int8",
+    "beam_size": 5,
+    "vad_filter": true,
+    "translate_to_en": true,
+    "initial_prompt": null
+  },
+
+  "subtitles": {
+    "enabled": true,
+    "bilingual": true,
+    "position": "bottom",
+    "margin_bottom": 380,
+    "margin_side": 90,
+    "max_chars_primary": 16,
+    "max_chars_secondary": 34,
+    "max_duration": 3.2,
+    "export_srt": true,
+    "primary": {
+      "font": "NanumGothic",
+      "size": 74,
+      "bold": true,
+      "color": "#FFFFFF",
+      "outline_color": "#000000",
+      "outline": 6,
+      "shadow": 1
+    },
+    "secondary": {
+      "font": "NanumGothic",
+      "size": 46,
+      "bold": false,
+      "color": "#FFE14D",
+      "outline_color": "#000000",
+      "outline": 4,
+      "shadow": 1
+    }
+  },
+
+  "bgm": {
+    "file": null,
+    "volume": 0.18,
+    "ducking": true,
+    "duck_threshold": 0.03,
+    "duck_ratio": 8,
+    "fade_in": 1.0,
+    "fade_out": 2.0,
+    "cover_intro_outro": true
+  },
+
+  "intro": {
+    "_comment": "file이 있으면 그 영상을, 없고 text가 있으면 텍스트 카드를 만듭니다. 둘 다 비면 생략.",
+    "file": null,
+    "text": "",
+    "subtext": "",
+    "duration": 1.5,
+    "bg_color": "#111111",
+    "text_color": "#FFFFFF",
+    "sub_color": "#FFE14D",
+    "font": "NanumGothic:style=Bold",
+    "font_size": 96
+  },
+
+  "outro": {
+    "file": null,
+    "text": "",
+    "subtext": "",
+    "duration": 2.0,
+    "bg_color": "#111111",
+    "text_color": "#FFFFFF",
+    "sub_color": "#FFE14D",
+    "font": "NanumGothic:style=Bold",
+    "font_size": 84
+  }
+}

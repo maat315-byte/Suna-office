@@ -16,3 +16,9 @@ yourself (each with a `×` to delete it), and a memo pad. The Notion pages open 
 
 Check marks, the to-dos you add, the memo pad, and the motion toggle are saved only in the visitor's own browser
 (`localStorage`, keys `suna_office_v5_*`). Nothing is sent anywhere, and the repository holds no accounts, no analytics, no personal data.
+
+## shortform/ — 9:16 숏폼 자동편집기
+
+`shortform/` 폴더는 대시보드와 별개인 FFmpeg + Whisper 숏폼 자동편집 도구입니다.
+컷편집, 무음 컷, 한/영 이중 자막, BGM, 인트로/아웃트로, 렌더링을 `python -m sfedit 원본.mp4` 한 줄로 처리합니다.
+사용법은 [`shortform/README.md`](shortform/README.md)를 보세요.

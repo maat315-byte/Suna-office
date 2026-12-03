@@ -1,0 +1,4 @@
+samples/
+out/
+*_work/
+__pycache__/
