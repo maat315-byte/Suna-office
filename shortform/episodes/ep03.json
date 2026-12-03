@@ -1,0 +1,37 @@
+{
+  "_설명": "Ep.3 라훌의 번역앱 참극. scenes[].image 에 그림, cues[].voice 에 대사 음성을 넣고 다시 렌더링하면 완성본이 됩니다.",
+  "output": "out/output_ep03_v1.mp4",
+  "duration": 30,
+  "style": {"green": "#2C5530", "yellow": "#FFD43B", "cream": "#F7F6EF", "romaji": "#D4E6D5",
+            "bar_top": 1300, "bar_bottom": 1565},
+  "banner": {"start": 0, "end": 3, "lines": [["I trusted a translation app...", "white", 60], ["why is everyone staring?! 😳", "yellow", 70]]},
+  "scenes": [
+    {"start": 0, "end": 3, "image": null, "label": "식당 · 라훌이 땀 닦으며 당당히 외침\n(사장님 당황 · 정적)"},
+    {"start": 3, "end": 8, "image": null, "label": "린이 급히 라훌을 말림"},
+    {"start": 8, "end": 13, "card": {"header": "Rule 1 ▼", "emoji": "☀️🥵", "word": "더워요", "rom": "deo-wo-yo", "mean": "hot  (weather · my body)"}},
+    {"start": 13, "end": 18, "card": {"header": "Rule 2 ▼", "emoji": "🍲☕", "word": "뜨거워요", "rom": "tteu-geo-wo-yo", "mean": "hot  (food · water)", "warn": "❌ NOT for your body!"}},
+    {"start": 18, "end": 21.5, "image": null, "label": "라훌이 머쓱하게 웃음"},
+    {"start": 21.5, "end": 25, "image": null, "label": "사장님 엄지 척 · 시원한 물"},
+    {"start": 25, "end": 30, "end_card": true}
+  ],
+  "cues": [
+    {"start": 0.2, "end": 1.2, "ko": "사장님!", "ro": "sa-jang-nim!", "en": "Boss!", "voice": null},
+    {"start": 1.2, "end": 3.0, "ko": "저 지금 너무 뜨거워요!!", "ro": "jeo ji-geum neo-mu tteu-geo-wo-yo!!", "en": "I'm so hot right now!!", "voice": null},
+    {"start": 3.0, "end": 4.2, "ko": "잠깐!", "ro": "jam-kkan!", "en": "Wait!", "voice": null},
+    {"start": 4.2, "end": 6.2, "ko": "'뜨거워요'는 찌개나 커피가", "ro": "'tteu-geo-wo-yo'-neun jji-gae-na keo-pi-ga", "en": "'tteu-geo-wo-yo' is for", "voice": null},
+    {"start": 6.2, "end": 8.0, "ko": "끓을 때 쓰는 거예요!", "ro": "kkeu-reul ttae sseu-neun geo-ye-yo!", "en": "boiling stew or coffee!", "voice": null},
+    {"start": 8.0, "end": 10.0, "ko": "날씨나 내 몸이 더울 땐", "ro": "nal-ssi-na nae mo-mi deo-ul ttaen", "en": "Weather or my body", "voice": null},
+    {"start": 10.0, "end": 13.0, "ko": "→ 더워요", "ro": "→ deo-wo-yo", "en": "→ hot (weather · body)", "voice": null},
+    {"start": 13.0, "end": 15.0, "ko": "음식이나 물이 뜨거울 땐", "ro": "eum-si-gi-na mu-ri tteu-geo-ul ttaen", "en": "Food or water", "voice": null},
+    {"start": 15.0, "end": 18.0, "ko": "→ 뜨거워요", "ro": "→ tteu-geo-wo-yo", "en": "→ hot (food · water)", "voice": null},
+    {"start": 18.0, "end": 19.6, "ko": "아… 저 더워요!", "ro": "a... jeo deo-wo-yo!", "en": "Ah... I'm deo-wo-yo!", "voice": null},
+    {"start": 19.6, "end": 21.4, "ko": "물 좀 주세요!", "ro": "mul jom ju-se-yo!", "en": "Water please!", "voice": null},
+    {"start": 21.5, "end": 23.2, "ko": "오~ 잘하네!", "ro": "o~ jal-ha-ne!", "en": "Oh~ nice!", "voice": null},
+    {"start": 23.2, "end": 25.0, "ko": "시원한 물 줄게요~", "ro": "si-won-han mul jul-kke-yo~", "en": "Here's cold water~", "voice": null}
+  ],
+  "sfx": [{"t": 2.75, "type": "scratch"}, {"t": 8.0, "type": "ding"}, {"t": 13.0, "type": "ding"}, {"t": 21.5, "type": "ding"}, {"t": 25.0, "type": "chime"}],
+  "end_card": {
+    "summary": [["더워요", "Me / Weather"], ["뜨거워요", "Food / Water"]],
+    "lines": [["YOUR TURN!", "white", 84], ["Comment |더워요| ▼", "white", 56], ["→ Send to a friend learning Korean", "white", 42], ["Follow for Ep.4", "white", 42], ["@korean_essay", "yellow", 40]]
+  }
+}
