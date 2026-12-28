@@ -131,7 +131,7 @@ function setKind(k) {
   $('photoRow').hidden = k !== 'image' || !assets;
   showWhen(); check();
 }
-$('chips').addEventListener('click', (e) => { const c = e.target.closest('.chip'); if (c) setKind(c.dataset.k); });
+$('chips').addEventListener('click', (e) => { const c = e.target.closest('.chip'); if (c) { video.pause(); setKind(c.dataset.k); } });
 function showWhen() {
   const now = tc(video.currentTime);
   $('when').textContent = cutFrom != null ? `${tc(cutFrom)}~${now}` : now;
@@ -143,7 +143,8 @@ function check() {
   const note = memo.value.trim();
   $('save').disabled = !db || !videoName || (kind === 'cut' ? false : kind === 'image' ? !note && !photo : !note);
 }
-memo.addEventListener('focus', () => video.pause());
+// 메모 칸을 누르는 순간(글자판이 뜨기 전) 바로 멈춥니다.
+for (const ev of ['pointerdown', 'touchstart', 'focus']) memo.addEventListener(ev, () => video.pause(), { passive: true });
 memo.addEventListener('input', () => { video.pause(); check(); });
 
 $('photo').addEventListener('change', (e) => {
