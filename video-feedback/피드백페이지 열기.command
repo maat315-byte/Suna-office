@@ -6,5 +6,5 @@ if ! command -v node >/dev/null 2>&1; then
   read -r -p "엔터를 누르면 창이 닫힙니다."
   exit 1
 fi
-(sleep 1; open "http://127.0.0.1:4321") &
-exec node server.js
+
+exec node server.js --open

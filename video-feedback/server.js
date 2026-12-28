@@ -247,4 +247,20 @@ server.listen(PORT, HOST, () => {
   console.log(`  영상:   ${VIDEO_DIR}`);
   console.log(`  피드백: ${FEEDBACK_FILE}`);
   console.log('끄려면 이 창에서 Ctrl+C 를 누르세요.\n');
+  if (argv.includes('--open')) openBrowser(`http://${HOST}:${PORT}`);
 });
+
+// 서버가 켜진 뒤 기본 브라우저로 페이지를 엽니다 (Mac / Windows / Linux).
+function openBrowser(url) {
+  const { spawn } = require('child_process');
+  const [cmd, args] =
+    process.platform === 'win32' ? ['cmd', ['/c', 'start', '', url]] :
+    process.platform === 'darwin' ? ['open', [url]] : ['xdg-open', [url]];
+  try {
+    spawn(cmd, args, { stdio: 'ignore', detached: true })
+      .on('error', () => console.log(`브라우저에서 ${url} 을 열어 주세요.`))
+      .unref();
+  } catch {
+    console.log(`브라우저에서 ${url} 을 열어 주세요.`);
+  }
+}
