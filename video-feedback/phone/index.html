@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>영상 피드백</title>
+<meta name="claude:search" content="핸드폰 앨범의 영상을 열어 보면서 장면마다 피드백을 남기는 페이지. 메모, 자르기, 그림 바꾸기, 소리 고치기를 시간과 함께 저장하고, 목록을 누르면 그 장면으로 이동합니다. 영상 컨펌, 편집 수정 요청 메모장.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111214);--ink:light-dark(#16181c,#f1f1f3);--soft:light-dark(#f2f3f5,#1c1d21);--line:light-dark(#dcdde1,#2e3036);--mute:light-dark(#6b6e76,#9a9ca3);--acc:#ff6b2c;--ok:#1f9d55;--cut:#e5484d;--img:#2f7bf6;--snd:#8e4ec6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;overflow-x:clip}
+button,textarea{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.wrap{max-width:720px;margin:0 auto;padding:12px 14px 60px}
+h1{font-size:20px;margin:4px 0 12px;display:flex;align-items:center;gap:8px}
+h1 small{font-size:13px;color:var(--mute);font-weight:400;margin-left:auto}
+.pick{display:block;width:100%;padding:16px;border:2px dashed var(--line);border-radius:14px;background:var(--soft);font-size:17px;font-weight:600;cursor:pointer;text-align:center}
+.pick.small{padding:8px 12px;font-size:14px;border-width:1px;border-style:solid;display:inline-block;width:auto;font-weight:500}
+.player{background:#000;border-radius:12px;overflow:hidden}
+video{width:100%;max-height:48vh;display:block;background:#000}
+.bar{display:flex;align-items:center;gap:8px;margin:8px 0 12px;color:var(--mute);font-size:14px}
+.bar .name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.chip{border:1px solid var(--line);background:none;border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer}
+.chip.on{background:var(--c);border-color:var(--c);color:#fff;font-weight:600}
+textarea{width:100%;min-height:80px;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);resize:vertical}
+textarea:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.row{display:flex;gap:8px;margin-top:10px;align-items:center;flex-wrap:wrap}
+.save{flex:1;min-height:52px;border:0;border-radius:12px;background:var(--acc);color:#fff;font-size:17px;font-weight:700;cursor:pointer}
+.save:disabled{opacity:.4}
+.when{font-variant-numeric:tabular-nums;font-weight:700;color:var(--acc);min-width:64px}
+.photo{display:flex;align-items:center;gap:10px;margin-top:10px}
+.photo img{height:56px;border-radius:8px}
+.x{border:0;background:none;color:var(--mute);font-size:14px;min-height:44px;padding:0 8px;cursor:pointer}
+h2{font-size:16px;margin:26px 0 8px;display:flex;gap:8px;align-items:baseline}
+h2 span{font-size:13px;color:var(--mute);font-weight:400}
+ul{list-style:none;margin:0;padding:0}
+li{border:1px solid var(--line);border-left:5px solid var(--c);border-radius:12px;padding:10px 12px;margin-bottom:8px;cursor:pointer}
+li.off{opacity:.55;cursor:default}
+li.done{--c:var(--ok)!important}
+.top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.t{font-weight:700;font-variant-numeric:tabular-nums}
+.tag{font-size:12px;padding:1px 8px;border-radius:999px;background:var(--c);color:#fff;font-weight:600}
+.st{margin-left:auto;font-size:13px;color:var(--mute)}
+li.done .st{color:var(--ok);font-weight:700}
+.note{margin-top:4px;white-space:pre-wrap;overflow-wrap:anywhere}
+li.done .note{text-decoration:line-through;text-decoration-color:var(--mute)}
+.vid{font-size:12px;color:var(--mute)}
+.thumb{margin-top:6px;max-height:90px;border-radius:8px;display:block}
+.fix{margin-top:6px;padding:6px 8px;border-radius:8px;background:color-mix(in srgb,var(--ok) 14%,transparent);font-size:14px;white-space:pre-wrap}
+.empty{color:var(--mute);text-align:center;padding:24px 0}
+.msg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}
+.msg.on{opacity:1}
+.warn{background:color-mix(in srgb,var(--cut) 14%,transparent);border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:10px}
+@media(prefers-reduced-motion:reduce){.msg{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>영상 피드백 <small id="sync"></small></h1>
+  <div class="warn" id="warn" hidden></div>
+
+  <label class="pick" id="pickBig">🎬 앨범에서 영상 고르기<input type="file" id="file" accept="video/*" hidden></label>
+
+  <section id="editor" hidden>
+    <div class="player"><video id="video" controls playsinline preload="metadata"></video></div>
+    <div class="bar"><span class="name" id="vname"></span><label class="pick small">다른 영상<input type="file" id="file2" accept="video/*" hidden></label></div>
+
+    <div class="chips" id="chips">
+      <button class="chip on" data-k="memo" style="--c:var(--acc)">📝 메모</button>
+      <button class="chip" data-k="cut" style="--c:var(--cut)">✂️ 자르기</button>
+      <button class="chip" data-k="image" style="--c:var(--img)">🖼 그림 바꾸기</button>
+      <button class="chip" data-k="audio" style="--c:var(--snd)">🔊 소리 고치기</button>
+    </div>
+    <textarea id="memo" placeholder="보다가 여기에 쓰면 영상이 멈추고, 그 시간과 함께 저장돼요."></textarea>
+    <div class="photo" id="photoRow" hidden>
+      <label class="pick small">📷 바꿀 사진 첨부<input type="file" id="photo" accept="image/*" hidden></label>
+      <img id="photoImg" alt="" hidden><button class="x" id="photoX" hidden>빼기</button>
+    </div>
+    <div class="row"><span class="when" id="when">00:00</span><button class="save" id="save" disabled>저장</button></div>
+  </section>
+
+  <h2>피드백 <span id="count"></span></h2>
+  <ul id="list"><li class="empty" style="border:0">불러오는 중…</li></ul>
+</div>
+<div class="msg" id="msg"></div>
+
+<script>
+{
+const $ = (i) => document.getElementById(i);
+const video = $('video'), memo = $('memo');
+const KIND = {
+  memo:  { label: '메모',      c: 'var(--acc)', ph: '보다가 여기에 쓰면 영상이 멈추고, 그 시간과 함께 저장돼요.' },
+  cut:   { label: '자르기',    c: 'var(--cut)', ph: '(선택) 왜 자르는지' },
+  image: { label: '그림 바꾸기', c: 'var(--img)', ph: '무엇을 어떤 그림으로 바꿀지 (사진을 첨부해도 돼요)' },
+  audio: { label: '소리 고치기', c: 'var(--snd)', ph: '어떻게 고칠지 (예: 음악 작게, 잡음 빼기)' },
+};
+let db = null, assets = null, items = [], videoName = null, kind = 'memo', cutFrom = null, photo = null, url = null;
+
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function tc(sec) {
+  const s = Math.floor(sec || 0), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), r = s % 60;
+  const mm = String(m).padStart(2, '0'), ss = String(r).padStart(2, '0');
+  return h ? `${h}:${mm}:${ss}` : `${mm}:${ss}`;
+}
+function say(t) { const m = $('msg'); m.textContent = t; m.classList.add('on'); clearTimeout(say.t); say.t = setTimeout(() => m.classList.remove('on'), 2400); }
+
+// ---- 영상 열기: 핸드폰 안에서만 재생하고 어디에도 올리지 않습니다 ----
+function openVideo(f) {
+  if (!f) return;
+  if (url) URL.revokeObjectURL(url);
+  url = URL.createObjectURL(f);
+  videoName = f.name || '영상';
+  video.src = url;
+  $('vname').textContent = videoName;
+  $('pickBig').hidden = true; $('editor').hidden = false;
+  reset(); render();
+}
+$('file').addEventListener('change', (e) => { openVideo(e.target.files[0]); e.target.value = ''; });
+$('file2').addEventListener('change', (e) => { openVideo(e.target.files[0]); e.target.value = ''; });
+video.addEventListener('error', () => video.getAttribute('src') && say('이 영상은 재생할 수 없어요.'));
+video.addEventListener('timeupdate', showWhen);
+video.addEventListener('seeked', showWhen);
+
+// ---- 입력 ----
+function setKind(k) {
+  kind = k; cutFrom = null;
+  document.querySelectorAll('.chip').forEach((c) => c.classList.toggle('on', c.dataset.k === k));
+  memo.placeholder = KIND[k].ph;
+  $('photoRow').hidden = k !== 'image' || !assets;
+  showWhen(); check();
+}
+$('chips').addEventListener('click', (e) => { const c = e.target.closest('.chip'); if (c) setKind(c.dataset.k); });
+function showWhen() {
+  const now = tc(video.currentTime);
+  $('when').textContent = cutFrom != null ? `${tc(cutFrom)}~${now}` : now;
+  const s = $('save');
+  if (kind === 'cut') s.textContent = cutFrom == null ? '✂️ 여기부터' : '✂️ 여기까지 저장';
+  else s.textContent = '저장';
+}
+function check() {
+  const note = memo.value.trim();
+  $('save').disabled = !db || !videoName || (kind === 'cut' ? false : kind === 'image' ? !note && !photo : !note);
+}
+memo.addEventListener('focus', () => video.pause());
+memo.addEventListener('input', () => { video.pause(); check(); });
+
+$('photo').addEventListener('change', (e) => {
+  photo = e.target.files[0] || null; e.target.value = '';
+  const img = $('photoImg');
+  if (photo) { img.src = URL.createObjectURL(photo); img.hidden = false; $('photoX').hidden = false; }
+  check();
+});
+$('photoX').addEventListener('click', () => { photo = null; $('photoImg').hidden = true; $('photoX').hidden = true; check(); });
+
+function reset() {
+  memo.value = ''; photo = null; $('photoImg').hidden = true; $('photoX').hidden = true;
+  setKind('memo');
+}
+
+$('save').addEventListener('click', async () => {
+  if (!db || !videoName) return;
+  const t = video.currentTime;
+  if (kind === 'cut' && cutFrom == null) { cutFrom = t; showWhen(); say('끝나는 곳까지 재생한 뒤 다시 누르세요.'); video.play().catch(() => {}); return; }
+  if (kind === 'cut' && t <= cutFrom) { say('끝은 시작보다 뒤여야 해요.'); return; }
+  const btn = $('save'); btn.disabled = true;
+  try {
+    let image = null;
+    if (kind === 'image' && photo) {
+      say('사진 올리는 중…');
+      image = (await assets.upload(photo)).id;
+    }
+    const start = kind === 'cut' ? cutFrom : t;
+    const end = kind === 'cut' ? t : null;
+    await db.collection('feedback').add({
+      video: videoName, type: kind, typeLabel: KIND[kind].label,
+      time: Math.round(start * 100) / 100, timecode: tc(start),
+      end: end == null ? null : Math.round(end * 100) / 100, endTimecode: end == null ? null : tc(end),
+      note: memo.value.trim(), image, done: false, doneNote: null, doneAt: null,
+      createdAt: new Date().toISOString(),
+    });
+    video.pause();
+    say(`${KIND[kind].label} ${tc(start)}${end != null ? '~' + tc(end) : ''} 저장했어요`);
+    reset();
+  } catch (e) {
+    say(e && e.code === 'quota_exceeded' ? '저장 공간이 가득 찼어요. 오래된 피드백을 지워 주세요.' : '저장하지 못했어요. 다시 눌러 주세요.');
+  }
+  check();
+});
+
+// ---- 목록 ----
+function render() {
+  const list = $('list');
+  const sorted = [...items].sort((a, b) =>
+    (b.video === videoName) - (a.video === videoName) || String(a.video).localeCompare(String(b.video), 'ko') || a.time - b.time);
+  const open = sorted.filter((i) => !i.done).length;
+  $('count').textContent = items.length ? `${items.length}개 · 반영 ${items.length - open}개` : '';
+  if (!items.length) { list.innerHTML = '<li class="empty" style="border:0">아직 피드백이 없어요.</li>'; return; }
+  list.innerHTML = sorted.map((i) => {
+    const k = KIND[i.type] || KIND.memo;
+    const here = i.video === videoName;
+    return `<li data-id="${esc(i.id)}" class="${i.done ? 'done' : ''} ${here ? '' : 'off'}" style="--c:${k.c}">
+      <div class="top">
+        <span class="t">${i.done ? '✓ ' : ''}${esc(i.timecode)}${i.endTimecode ? ' ~ ' + esc(i.endTimecode) : ''}</span>
+        <span class="tag">${esc(k.label)}</span>
+        <span class="st">${i.done ? '반영됨' : '대기'}</span>
+      </div>
+      ${here ? '' : `<div class="vid">${esc(i.video)}</div>`}
+      ${i.note ? `<div class="note">${esc(i.note)}</div>` : ''}
+      ${i.image ? `<img class="thumb" src="/_blob/${encodeURIComponent(i.image)}" alt="첨부 사진" loading="lazy">` : ''}
+      ${i.done && i.doneNote ? `<div class="fix">${esc(i.doneNote)}</div>` : ''}
+      ${i.done ? '' : `<button class="x" data-del="${esc(i.id)}">지우기</button>`}
+    </li>`;
+  }).join('');
+}
+$('list').addEventListener('click', async (e) => {
+  const del = e.target.closest('[data-del]');
+  if (del) {
+    e.stopPropagation();
+    if (del.dataset.sure) { await db.collection('feedback').doc(del.dataset.del).delete().catch(() => say('지우지 못했어요.')); return; }
+    del.dataset.sure = 1; del.textContent = '한 번 더 누르면 지워져요';
+    return;
+  }
+  const li = e.target.closest('li[data-id]'); if (!li) return;
+  const it = items.find((i) => i.id === li.dataset.id);
+  if (!it) return;
+  if (it.video !== videoName) { say(`'${it.video}' 영상을 먼저 열어 주세요.`); return; }
+  video.currentTime = it.time; video.pause();
+  window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+});
+
+// ---- 저장소 연결 ----
+(async () => {
+  const timer = setTimeout(() => { $('sync').textContent = '연결 중…'; }, 10000);
+  db = await claude.use('db');
+  assets = await claude.use('assets');
+  if (!db) {
+    clearTimeout(timer);
+    $('warn').hidden = false;
+    $('warn').textContent = '저장소에 연결되지 않았어요. Claude 앱에 로그인한 상태로 이 페이지를 열어 주세요. 영상 보기는 되지만 피드백은 저장되지 않아요.';
+    $('list').innerHTML = ''; return;
+  }
+  $('photoRow').hidden = kind !== 'image' || !assets;
+  check();
+  db.collection('feedback').onSnapshot((snap) => {
+    if (!snap.metadata.fromCache) { clearTimeout(timer); $('sync').textContent = ''; }
+    items = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+    render();
+  }, () => { clearTimeout(timer); $('sync').textContent = '연결이 끊겼어요. 새로고침해 주세요.'; });
+})();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('textarea').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
